@@ -221,7 +221,7 @@
       if (!/^[0-9+\s()-]{8,}$/.test(ph)) { orderNote.className = 'order__note'; orderNote.textContent = 'الرقم ناقص — اكتبه كامل.'; return; }
       orderNote.className = 'order__note ok';
       var picked = orderPick ? orderPick.value : 'برتقال';
-      orderNote.textContent = 'وصلنا طلب ' + picked + ' يا ' + nm + '. ده نموذج تجريبي — للطلب الحقيقي كلمنا 02 2575 0000.';
+      orderNote.textContent = 'وصلنا طلبك يا ' + nm + ' — ' + picked + '. هنكلمك على ' + ph + ' نأكد الطلب.';
       orderForm.reset();
       setTimeout(closeOrder, 1800);
     });
