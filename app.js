@@ -175,9 +175,13 @@
   var order = document.getElementById('order');
   var orderForm = document.getElementById('orderForm');
   var orderPick = document.getElementById('orderPick');
-  var orderMeta = document.getElementById('orderMeta');
+  var orderCart = document.getElementById('orderCart');
+  var orderTotal = document.getElementById('orderTotal');
   var orderNote = document.getElementById('orderNote');
-  var count = 0, basket = document.getElementById('basket'), badge = document.getElementById('basketCount');
+  var basket = document.getElementById('basket');
+  var badge = document.getElementById('basketCount');
+  var WA_NUMBER = '201000000000';
+  var cart = [];
 
   function priceOf(name) {
     var btn = document.querySelector('.add[data-name="' + name + '"]');
@@ -186,27 +190,54 @@
     var b = row ? row.querySelector('[data-price]') : null;
     return b ? b.textContent.trim() : '';
   }
-  var WA_NUMBER = '201000000000';
   function num(v) {
     var map = '٠١٢٣٤٥٦٧٨٩';
     var s2 = String(v || '').replace(/[٠-٩]/g, function (d) { return map.indexOf(d); }).replace(/[^0-9]/g, '');
     return parseInt(s2, 10) || 0;
   }
   function money(n) { return n + ' ج.م'; }
-  function qty() {
-    var q = orderForm && orderForm.qty ? parseInt(orderForm.qty.value, 10) : 1;
-    return (q > 0 && q <= 20) ? q : 1;
+  function cartCount() { var n = 0; cart.forEach(function (l) { n += l.qty; }); return n; }
+  function cartTotal() { var t = 0; cart.forEach(function (l) { t += l.price * l.qty; }); return t; }
+
+  function addToCart(name) {
+    if (!name) return;
+    var line = null;
+    for (var i = 0; i < cart.length; i++) { if (cart[i].name === name) line = cart[i]; }
+    if (line) { line.qty += 1; } else { cart.push({ name: name, price: num(priceOf(name)), qty: 1 }); }
+    renderCart();
   }
-  function setMeta(name) {
-    if (!orderMeta) return;
-    var total = num(priceOf(name)) * qty();
-    orderMeta.textContent = 'كوب ٣٥٠ مل' + (qty() > 1 && total ? ' · الإجمالي ' + money(total) : '');
+  function renderCart() {
+    if (badge) badge.textContent = cartCount();
+    if (orderCart) {
+      orderCart.innerHTML = '';
+      if (!cart.length) {
+        var empty = document.createElement('p');
+        empty.className = 'order__empty';
+        empty.textContent = 'السلة فاضية — اختار صنف من القايمة تحت.';
+        orderCart.appendChild(empty);
+      } else {
+        cart.forEach(function (l) {
+          var row = document.createElement('p');
+          row.className = 'order__line';
+          var t = document.createElement('span');
+          t.textContent = l.name + (l.qty > 1 ? ' × ' + l.qty : '');
+          var pr = document.createElement('b');
+          pr.textContent = money(l.price * l.qty);
+          var x = document.createElement('button');
+          x.type = 'button';
+          x.setAttribute('data-rm', l.name);
+          x.setAttribute('aria-label', 'شيل ' + l.name);
+          x.textContent = '×';
+          row.appendChild(t); row.appendChild(pr); row.appendChild(x);
+          orderCart.appendChild(row);
+        });
+      }
+    }
+    if (orderTotal) orderTotal.textContent = cart.length ? 'الإجمالي: ' + money(cartTotal()) : '';
   }
-  function openOrder(name) {
+  function openOrder() {
     if (!order) return;
-    name = name || (orderPick && orderPick.value) || 'برتقال';
-    if (orderPick && orderPick.value !== name) orderPick.value = name;
-    setMeta(name);
+    renderCart();
     order.hidden = false;
     requestAnimationFrame(function () { order.classList.add('in'); });
     var f = orderForm.querySelector('input[name=name]');
@@ -216,6 +247,14 @@
     if (!order) return;
     order.classList.remove('in');
     setTimeout(function () { order.hidden = true; }, 210);
+  }
+  if (orderCart) {
+    orderCart.addEventListener('click', function (e) {
+      var rm = e.target.getAttribute && e.target.getAttribute('data-rm');
+      if (!rm) return;
+      cart = cart.filter(function (l) { return l.name !== rm; });
+      renderCart();
+    });
   }
   if (order) {
     order.addEventListener('click', function (e) {
@@ -231,17 +270,17 @@
     });
     orderForm.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (!cart.length) { orderNote.className = 'order__note'; orderNote.textContent = 'اختار صنف الأول من القايمة.'; return; }
       var nm = orderForm.name.value.trim();
       var ph = orderForm.phone.value.trim();
       if (nm.length < 2) { orderNote.className = 'order__note'; orderNote.textContent = 'اكتب اسمك الأول.'; return; }
       if (!/^[0-9+\s()-]{8,}$/.test(ph)) { orderNote.className = 'order__note'; orderNote.textContent = 'الرقم ناقص — اكتبه كامل.'; return; }
-      var picked = orderPick ? orderPick.value : 'برتقال';
-      var q = qty();
-      var unit = num(priceOf(picked));
       var addr = orderForm.addr ? orderForm.addr.value.trim() : '';
-      var lines = ['طلب من موقع عصارة', 'النوع: ' + picked + (q > 1 ? ' × ' + q : '')];
-      if (unit) lines.push('السعر: ' + money(unit));
-      if (unit) lines.push('الإجمالي: ' + money(unit * q));
+      var lines = ['طلب من موقع عصارة'];
+      cart.forEach(function (l) {
+        lines.push('• ' + l.name + (l.qty > 1 ? ' × ' + l.qty : '') + ' — ' + money(l.price * l.qty));
+      });
+      lines.push('الإجمالي: ' + money(cartTotal()));
       lines.push('الاسم: ' + nm, 'الموبايل: ' + ph);
       if (addr) lines.push('العنوان: ' + addr);
       var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
@@ -250,14 +289,19 @@
       var win = window.open(url, '_blank');
       if (!win) window.location.href = url;
       orderForm.reset();
-      setMeta(picked);
+      cart = [];
+      renderCart();
       setTimeout(closeOrder, 1600);
     });
   }
 
-  // قايمة الأنواع في الشيت — نفس أصناف المنيو بأسعارها
+  // قايمة "أضف صنف" — نفس أصناف المنيو بأسعارها
   var addBtns = [].slice.call(document.querySelectorAll('.add'));
   if (orderPick) {
+    var ph0 = document.createElement('option');
+    ph0.value = '';
+    ph0.textContent = 'اختار صنف تضيفه';
+    orderPick.appendChild(ph0);
     addBtns.forEach(function (b) {
       var nm = b.getAttribute('data-name');
       var o = document.createElement('option');
@@ -266,30 +310,32 @@
       o.textContent = pr ? nm + ' — ' + pr : nm;
       orderPick.appendChild(o);
     });
-    orderPick.addEventListener('change', function () { setMeta(orderPick.value); });
-    if (orderPick.options.length) setMeta(orderPick.value);
-  }
-  if (orderForm && orderForm.qty) {
-    orderForm.qty.addEventListener('input', function () { setMeta(orderPick ? orderPick.value : ''); });
-    orderForm.qty.addEventListener('change', function () { setMeta(orderPick ? orderPick.value : ''); });
+    orderPick.addEventListener('change', function () {
+      if (!orderPick.value) return;
+      addToCart(orderPick.value);
+      orderPick.value = '';
+    });
   }
 
-  // كل زر "اطلب" بيفتح الشيت بالنوع بتاعه
-  var lastItem = '';
+  // كل زر "اطلب" بيضيف الصنف للسلة ويفتح الطلب
   addBtns.forEach(function (b) {
     b.addEventListener('click', function () {
-      count++;
-      lastItem = b.getAttribute('data-name');
-      if (badge) badge.textContent = count;
+      addToCart(b.getAttribute('data-name'));
       if (basket) { basket.classList.add('is-bump'); setTimeout(function () { basket.classList.remove('is-bump'); }, 260); }
-      openOrder(lastItem);
+      openOrder();
     });
   });
 
-  // زر "اطلب دلوقتي" في الغلاف + السلّة
+  // «اطلب دلوقتي» في الغلاف بيبدأ طلب — و«سلّتي» بتفتح اللي جمعته
   var heroCta = document.querySelector('.hero__foot .btn');
-  if (heroCta) heroCta.addEventListener('click', function (e) { e.preventDefault(); openOrder(lastItem || 'برتقال'); });
-  if (basket) basket.addEventListener('click', function (e) { e.preventDefault(); openOrder(lastItem || 'برتقال'); });
+  if (heroCta) heroCta.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (!cart.length) addToCart('برتقال');
+    openOrder();
+  });
+  if (basket) basket.addEventListener('click', function (e) { e.preventDefault(); openOrder(); });
+
+  renderCart();
 
   // booking form
   var form = document.getElementById('book'), ok = document.getElementById('bookOk');

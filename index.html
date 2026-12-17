@@ -310,10 +310,17 @@ font-size:clamp(30px,10.4vw,52px)}
 .order.in .order__box{transform:none;opacity:1}
 .order__k{margin:0;font-size:10px;letter-spacing:.14em;color:var(--clay);font-weight:600}
 .order__name{margin:0;font-family:'Alex',serif;font-size:26px;line-height:1.2;color:var(--ink)}
-.order__pick{appearance:none;-webkit-appearance:none;width:100%;border:0;border-bottom:1px dashed rgba(26,19,16,.22);
-  background:transparent;font-family:'Alex',serif;font-size:26px;line-height:1.2;color:var(--ink);
-  padding:0 0 4px;border-radius:0;cursor:pointer}
+.order__pick{appearance:none;-webkit-appearance:none;width:100%;border:0;border-bottom:1px dashed rgba(26,19,16,.18);
+  background:transparent;font-family:inherit;font-size:15px;line-height:1.2;color:#5f5348;
+  padding:8px 0 7px;border-radius:0;cursor:pointer}
 .order__pick:focus{outline:none;border-bottom-color:var(--clay)}
+.order__cart{display:flex;flex-direction:column;gap:5px;margin:4px 0 0}
+.order__line{margin:0;display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--ink)}
+.order__line span{flex:1}
+.order__line b{font-weight:600;font-variant-numeric:tabular-nums}
+.order__line button{border:0;background:none;color:#9a8c80;font-size:17px;line-height:1;padding:2px 6px;cursor:pointer}
+.order__empty{margin:0;font-size:13px;color:#7a6d62}
+.order__total{margin:6px 0 0;font-size:13.5px;font-weight:600;color:var(--clay-deep)}
 .order__meta{margin:0;font-size:12.5px;color:#6b5f55}
 .order__f{display:flex;flex-direction:column;gap:3px}
 .order__f > span{font-size:10px;color:#7a6d62}
@@ -496,6 +503,7 @@ font-size:clamp(30px,10.4vw,52px)}
         <div><dt>الفروع</dt><dd>المعادي — 12 شارع 9<br>الزمالك — 5 شارع البرازيل<br>سموحة — 20 شارع فوزي معاذ</dd></div>
         <div><dt>التليفون</dt><dd><a href="tel:+2030000000">03 000 0000</a></dd></div>
         <div><dt>واتساب</dt><dd><a href="https://wa.me/201000000000" target="_blank" rel="noopener">0100 000 0000</a></dd></div>
+        <div><dt>التوصيل</dt><dd>من الفروع التلاتة: المعادي والزمالك وسموحة</dd></div>
       </dl>
     </div>
     <form class="book" id="book" novalidate>
@@ -527,11 +535,12 @@ font-size:clamp(30px,10.4vw,52px)}
   <div class="order__back" data-close></div>
   <form class="order__box" id="orderForm" novalidate>
     <button class="order__x" type="button" data-close aria-label="اقفل">&times;</button>
-    <p class="order__k">طلب كوب</p>
-    <select class="order__pick" id="orderPick" aria-label="نوع العصير"></select>
-    <p class="order__meta" id="orderMeta"></p>
-    <label class="order__f"><span>العدد</span>
-      <input name="qty" type="number" inputmode="numeric" min="1" max="20" value="1" required></label>
+    <p class="order__k">طلبك</p>
+    <div class="order__cart" id="orderCart"></div>
+    <p class="order__total" id="orderTotal"></p>
+    <label class="order__f"><span>أضف صنف</span>
+      <select class="order__pick" id="orderPick" aria-label="أضف صنف"></select></label>
+    <p class="order__meta" id="orderMeta">كوب ٣٥٠ مل · التوصيل من المعادي والزمالك وسموحة</p>
     <label class="order__f"><span>الاسم</span>
       <input name="name" autocomplete="name" placeholder="اسمك" required></label>
     <label class="order__f"><span>الموبايل</span>
