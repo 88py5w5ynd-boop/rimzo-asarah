@@ -186,7 +186,7 @@
     var b = row ? row.querySelector('[data-price]') : null;
     return b ? b.textContent.trim() : '';
   }
-  var WA_NUMBER = '201225754188';
+  var WA_NUMBER = '201000000000';
   function num(v) {
     var map = '٠١٢٣٤٥٦٧٨٩';
     var s2 = String(v || '').replace(/[٠-٩]/g, function (d) { return map.indexOf(d); }).replace(/[^0-9]/g, '');
