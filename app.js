@@ -142,9 +142,9 @@
     }
 
     // the three numbers build up across the pour
-    var dp = clamp((t - 3.5) / 2.45, 0, 1);
+    var dp = clamp((t - 5.25) / 0.7, 0, 1);
     var e = ease(dp);
-    setNum('temp', Math.round(4 + 4 * e) + '');
+    setNum('temp', '4');
     setNum('gram', Math.round(180 + 140 * e) + '');
     var secs = Math.round(20 + (90 - 20) * e);
     setNum('time', Math.floor(secs / 60) + ':' + ('0' + (secs % 60)).slice(-2));
