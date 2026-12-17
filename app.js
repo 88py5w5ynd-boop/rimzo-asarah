@@ -108,7 +108,7 @@
       // local parallax: slow zoom-out + drift, only while the stage is on screen
       if (s.img && !reduce && op > 0.001) {
         var lp = clamp((t - s.a) / s.len, 0, 1);
-        s.img.style.setProperty('--zoom', (1.07 - 0.07 * lp).toFixed(4));
+        s.img.style.setProperty('--zoom', (narrow.matches ? 1 : (1.07 - 0.07 * lp)).toFixed(4));
         s.img.style.setProperty('--shift', ((1.2 - 2.4 * lp) * vh / 100).toFixed(2) + 'px');
       }
 
