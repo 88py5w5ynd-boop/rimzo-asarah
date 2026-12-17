@@ -186,8 +186,21 @@
     var b = row ? row.querySelector('[data-price]') : null;
     return b ? b.textContent.trim() : '';
   }
+  var WA_NUMBER = '201225754188';
+  function num(v) {
+    var map = '٠١٢٣٤٥٦٧٨٩';
+    var s2 = String(v || '').replace(/[٠-٩]/g, function (d) { return map.indexOf(d); }).replace(/[^0-9]/g, '');
+    return parseInt(s2, 10) || 0;
+  }
+  function money(n) { return n + ' ج.م'; }
+  function qty() {
+    var q = orderForm && orderForm.qty ? parseInt(orderForm.qty.value, 10) : 1;
+    return (q > 0 && q <= 20) ? q : 1;
+  }
   function setMeta(name) {
-    if (orderMeta) orderMeta.textContent = 'كوب ٣٥٠ مل';
+    if (!orderMeta) return;
+    var total = num(priceOf(name)) * qty();
+    orderMeta.textContent = 'كوب ٣٥٠ مل' + (qty() > 1 && total ? ' · الإجمالي ' + money(total) : '');
   }
   function openOrder(name) {
     if (!order) return;
@@ -213,17 +226,32 @@
     });
   }
   if (orderForm) {
+    orderForm.addEventListener('input', function () {
+      if (orderNote && orderNote.className === 'order__note') orderNote.textContent = '';
+    });
     orderForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var nm = orderForm.name.value.trim();
       var ph = orderForm.phone.value.trim();
       if (nm.length < 2) { orderNote.className = 'order__note'; orderNote.textContent = 'اكتب اسمك الأول.'; return; }
       if (!/^[0-9+\s()-]{8,}$/.test(ph)) { orderNote.className = 'order__note'; orderNote.textContent = 'الرقم ناقص — اكتبه كامل.'; return; }
-      orderNote.className = 'order__note ok';
       var picked = orderPick ? orderPick.value : 'برتقال';
-      orderNote.textContent = 'وصلنا طلبك يا ' + nm + ' — ' + picked + '. هنكلمك على ' + ph + ' نأكد الطلب.';
+      var q = qty();
+      var unit = num(priceOf(picked));
+      var addr = orderForm.addr ? orderForm.addr.value.trim() : '';
+      var lines = ['طلب من موقع عصارة', 'النوع: ' + picked + (q > 1 ? ' × ' + q : '')];
+      if (unit) lines.push('السعر: ' + money(unit));
+      if (unit) lines.push('الإجمالي: ' + money(unit * q));
+      lines.push('الاسم: ' + nm, 'الموبايل: ' + ph);
+      if (addr) lines.push('العنوان: ' + addr);
+      var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+      orderNote.className = 'order__note ok';
+      orderNote.textContent = 'بنفتح واتساب بالطلب…';
+      var win = window.open(url, '_blank');
+      if (!win) window.location.href = url;
       orderForm.reset();
-      setTimeout(closeOrder, 1800);
+      setMeta(picked);
+      setTimeout(closeOrder, 1600);
     });
   }
 
@@ -240,6 +268,10 @@
     });
     orderPick.addEventListener('change', function () { setMeta(orderPick.value); });
     if (orderPick.options.length) setMeta(orderPick.value);
+  }
+  if (orderForm && orderForm.qty) {
+    orderForm.qty.addEventListener('input', function () { setMeta(orderPick ? orderPick.value : ''); });
+    orderForm.qty.addEventListener('change', function () { setMeta(orderPick ? orderPick.value : ''); });
   }
 
   // كل زر "اطلب" بيفتح الشيت بالنوع بتاعه

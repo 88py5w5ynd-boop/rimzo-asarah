@@ -495,6 +495,7 @@ font-size:clamp(30px,10.4vw,52px)}
         <div><dt>الميعاد</dt><dd>كل يوم من 9 الصبح لـ 1 بعد نص الليل</dd></div>
         <div><dt>الفروع</dt><dd>المعادي — 12 شارع 9<br>الزمالك — 5 شارع البرازيل<br>سموحة — 20 شارع فوزي معاذ</dd></div>
         <div><dt>التليفون</dt><dd><a href="tel:+20225754188">02 2575 4188</a></dd></div>
+        <div><dt>واتساب</dt><dd><a href="https://wa.me/201225754188" target="_blank" rel="noopener">0122 575 4188</a></dd></div>
       </dl>
     </div>
     <form class="book" id="book" novalidate>
@@ -529,6 +530,8 @@ font-size:clamp(30px,10.4vw,52px)}
     <p class="order__k">طلب كوب</p>
     <select class="order__pick" id="orderPick" aria-label="نوع العصير"></select>
     <p class="order__meta" id="orderMeta"></p>
+    <label class="order__f"><span>العدد</span>
+      <input name="qty" type="number" inputmode="numeric" min="1" max="20" value="1" required></label>
     <label class="order__f"><span>الاسم</span>
       <input name="name" autocomplete="name" placeholder="اسمك" required></label>
     <label class="order__f"><span>الموبايل</span>
