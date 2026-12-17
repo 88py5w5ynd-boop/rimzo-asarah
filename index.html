@@ -24,8 +24,8 @@
 --bone-deep:#ddd3c4;
 --ink:#1a1310;
 --ink-2:#4b3a2f;
---clay:#bf6a4e;
---clay-deep:#9c4f36;
+--clay:#ae5b40;
+--clay-deep:#8f4630;
 --cream:#f6f0e4;
 --coffee:#20100a;
 --line:rgba(26,19,16,.14);
@@ -343,6 +343,17 @@ font-size:clamp(26px,8.8vw,46px);padding-inline:6px;max-width:100%}
 .order__x{position:absolute;top:6px;inset-inline-end:8px;background:none;border:0;color:#8a7d72;
   font-size:22px;line-height:1;padding:8px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.order__back,.order__box{transition:none}.order__box{transform:none}}
+
+/* مساحات ضغط ٤٤px+ + تباين زر */
+.navpill>*{min-height:44px;display:inline-flex;align-items:center;padding:6px 12px}
+.brand{min-height:44px;display:inline-flex;align-items:center}
+.basket{min-height:44px}
+.btn{min-height:44px}
+.facts dd a{display:inline-flex;align-items:center;min-height:44px}
+.book select,.book input{min-height:44px}
+.order__pick{min-height:44px}
+.order__line button{min-width:44px;min-height:44px}
+.add{flex:0 0 auto;min-width:50px;min-height:48px}
 </style>
 </head>
 <body>
@@ -392,7 +403,7 @@ font-size:clamp(26px,8.8vw,46px);padding-inline:6px;max-width:100%}
         </div>
         <div class="hero__base">
           <div class="hero__foot">
-            <p class="lede">بنعصر البرتقال في اللحظة، من غير سكر ولا مية.<br>من 2019 — فروع في المعادي والزمالك وسموحة.</p>
+            <p class="lede">بنعصر البرتقال في اللحظة، من غير سكر ولا مية.<br>من ٢٠١٩ — فروع في المعادي والزمالك وسموحة.</p>
             <a class="btn" href="#visit">اطلب دلوقتي</a>
           </div>
           <p class="hint">كمّل لتحت <i></i></p>
@@ -489,12 +500,12 @@ font-size:clamp(26px,8.8vw,46px);padding-inline:6px;max-width:100%}
         <p class="eyebrow eyebrow--center"><b>04</b><i></i><span>المنيو</span></p>
         <h2 class="display display--center">اختار <em class="script">عصيرك</em></h2>
         <ul class="cards" id="cards">
-          <li class="card"><div class="card__ph"><img src="img/c_orange-260.webp" srcset="img/c_orange-260.webp 260w, img/c_orange-520.webp 520w" sizes="140px" width="460" height="460" alt="كوب عصير برتقال طازة" decoding="async"></div><h3>برتقال</h3><p class="card__row"><b data-price="orange" data-fmt="lat-unit">35 ج.م</b><button type="button" class="add" data-name="برتقال">اطلب</button></p></li>
-          <li class="card"><div class="card__ph"><img src="img/c_mango-260.webp" srcset="img/c_mango-260.webp 260w, img/c_mango-520.webp 520w" sizes="140px" width="460" height="460" alt="كوب عصير مانجو" decoding="async"></div><h3>مانجو</h3><p class="card__row"><b data-price="mango" data-fmt="lat-unit">55 ج.م</b><button type="button" class="add" data-name="مانجو">اطلب</button></p></li>
-          <li class="card"><div class="card__ph"><img src="img/c_lemon-260.webp" srcset="img/c_lemon-260.webp 260w, img/c_lemon-520.webp 520w" sizes="140px" width="460" height="460" alt="كوب ليمون بالنعناع" decoding="async"></div><h3>ليمون بالنعناع</h3><p class="card__row"><b data-price="lemon" data-fmt="lat-unit">40 ج.م</b><button type="button" class="add" data-name="ليمون بالنعناع">اطلب</button></p></li>
-          <li class="card"><div class="card__ph"><img src="img/c_guava-260.webp" srcset="img/c_guava-260.webp 260w, img/c_guava-520.webp 520w" sizes="140px" width="460" height="460" alt="كوب عصير جوافة" decoding="async"></div><h3>جوافة</h3><p class="card__row"><b data-price="guava" data-fmt="lat-unit">40 ج.م</b><button type="button" class="add" data-name="جوافة">اطلب</button></p></li>
-          <li class="card"><div class="card__ph"><img src="img/c_straw-260.webp" srcset="img/c_straw-260.webp 260w, img/c_straw-520.webp 520w" sizes="140px" width="460" height="460" alt="كوب عصير فراولة" decoding="async"></div><h3>فراولة</h3><p class="card__row"><b data-price="strawberry" data-fmt="lat-unit">50 ج.م</b><button type="button" class="add" data-name="فراولة">اطلب</button></p></li>
-          <li class="card"><div class="card__ph"><img src="img/c_cane-260.webp" srcset="img/c_cane-260.webp 260w, img/c_cane-520.webp 520w" sizes="140px" width="460" height="460" alt="كوب عصير قصب" decoding="async"></div><h3>قصب</h3><p class="card__row"><b data-price="cane" data-fmt="lat-unit">25 ج.م</b><button type="button" class="add" data-name="قصب">اطلب</button></p></li>
+          <li class="card"><div class="card__ph"><img src="img/c_orange-260.webp" srcset="img/c_orange-260.webp 260w, img/c_orange-520.webp 520w" sizes="140px" width="460" height="460" alt="كوب عصير برتقال طازة" decoding="async"></div><h3>برتقال</h3><p class="card__row"><b data-price="orange" data-fmt="ar-unit">٣٥ ج.م</b><button type="button" class="add" data-name="برتقال">اطلب</button></p></li>
+          <li class="card"><div class="card__ph"><img src="img/c_mango-260.webp" srcset="img/c_mango-260.webp 260w, img/c_mango-520.webp 520w" sizes="140px" width="460" height="460" alt="كوب عصير مانجو" decoding="async"></div><h3>مانجو</h3><p class="card__row"><b data-price="mango" data-fmt="ar-unit">٥٥ ج.م</b><button type="button" class="add" data-name="مانجو">اطلب</button></p></li>
+          <li class="card"><div class="card__ph"><img src="img/c_lemon-260.webp" srcset="img/c_lemon-260.webp 260w, img/c_lemon-520.webp 520w" sizes="140px" width="460" height="460" alt="كوب ليمون بالنعناع" decoding="async"></div><h3>ليمون بالنعناع</h3><p class="card__row"><b data-price="lemon" data-fmt="ar-unit">٤٠ ج.م</b><button type="button" class="add" data-name="ليمون بالنعناع">اطلب</button></p></li>
+          <li class="card"><div class="card__ph"><img src="img/c_guava-260.webp" srcset="img/c_guava-260.webp 260w, img/c_guava-520.webp 520w" sizes="140px" width="460" height="460" alt="كوب عصير جوافة" decoding="async"></div><h3>جوافة</h3><p class="card__row"><b data-price="guava" data-fmt="ar-unit">٤٠ ج.م</b><button type="button" class="add" data-name="جوافة">اطلب</button></p></li>
+          <li class="card"><div class="card__ph"><img src="img/c_straw-260.webp" srcset="img/c_straw-260.webp 260w, img/c_straw-520.webp 520w" sizes="140px" width="460" height="460" alt="كوب عصير فراولة" decoding="async"></div><h3>فراولة</h3><p class="card__row"><b data-price="strawberry" data-fmt="ar-unit">٥٠ ج.م</b><button type="button" class="add" data-name="فراولة">اطلب</button></p></li>
+          <li class="card"><div class="card__ph"><img src="img/c_cane-260.webp" srcset="img/c_cane-260.webp 260w, img/c_cane-520.webp 520w" sizes="140px" width="460" height="460" alt="كوب عصير قصب" decoding="async"></div><h3>قصب</h3><p class="card__row"><b data-price="cane" data-fmt="ar-unit">٢٥ ج.م</b><button type="button" class="add" data-name="قصب">اطلب</button></p></li>
         </ul>
       </div>
     </section>
@@ -510,8 +521,8 @@ font-size:clamp(26px,8.8vw,46px);padding-inline:6px;max-width:100%}
       <p class="eyebrow"><b>05</b><i></i><span>الفروع</span></p>
       <h2 class="display display--med">تعالى<br>خد كوبك</h2>
       <dl class="facts">
-        <div><dt>الميعاد</dt><dd>كل يوم من 9 الصبح لـ 1 بعد نص الليل</dd></div>
-        <div><dt>الفروع</dt><dd>المعادي — 12 شارع 9<br>الزمالك — 5 شارع البرازيل<br>سموحة — 20 شارع فوزي معاذ</dd></div>
+        <div><dt>الميعاد</dt><dd>كل يوم من ٩ الصبح لـ ١ بعد نص الليل</dd></div>
+        <div><dt>الفروع</dt><dd>المعادي — ١٢ شارع ٩<br>الزمالك — ٥ شارع البرازيل<br>سموحة — ٢٠ شارع فوزي معاذ</dd></div>
         <div><dt>التليفون</dt><dd><a href="tel:+2030000000">03 000 0000</a></dd></div>
         <div><dt>واتساب</dt><dd><a href="https://wa.me/201000000000" target="_blank" rel="noopener">0100 000 0000</a></dd></div>
         <div><dt>الاستلام</dt><dd>من أي فرع من التلاتة</dd></div>
@@ -523,8 +534,8 @@ font-size:clamp(26px,8.8vw,46px);padding-inline:6px;max-width:100%}
       <p class="book__sub">الاشتراك مش طلب كوب: بتحجز أكوابك للشهر، وبنكلمك نأكد قبل أول كوب.</p>
       <div class="book__row">
         <label>الخطة<select name="plan" required>
-          <option value="أسبوعي">أسبوعي — 5 أكواب</option>
-          <option value="شهري">شهري — 20 كوب</option>
+          <option value="أسبوعي">أسبوعي — ٥ أكواب</option>
+          <option value="شهري">شهري — ٢٠ كوب</option>
         </select></label>
         <label>عدد الأكواب<input type="number" name="cups" min="1" max="30" value="5" required></label>
       </div>

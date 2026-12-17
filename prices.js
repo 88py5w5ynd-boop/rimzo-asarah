@@ -7,6 +7,7 @@
     var s = String(v);
     if (mode === 'ar') return ar(s);
     if (mode === 'lat-unit') return s + ' \u062c.\u0645';
+    if (mode === 'ar-unit') return ar(s) + ' \u062c.\u0645';
     return s;
   }
   function apply(items) {

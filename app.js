@@ -84,7 +84,7 @@
     // crossfade width: 18% of each stage on desktop, 10% on phones
     var cf = narrow.matches ? 0.10 : 0.18;
 
-    var darkOp = 0;
+    var darkOp = 0, lightOp = 0;
 
     for (var i = 0; i < stages.length; i++) {
       var s = stages[i];
@@ -113,10 +113,11 @@
       }
 
       if (s.el.classList.contains('stage--dark') || s.el.classList.contains('stage--warm')) darkOp = Math.max(darkOp, op);
+      else lightOp = Math.max(lightOp, op);
     }
 
     // nav + index invert on the dark stage
-    var dark = darkOp > 0.45;
+    var dark = darkOp > lightOp + 0.02;
     if (nav.dataset.dark !== String(dark)) {
       nav.dataset.dark = String(dark);
       var ink = dark ? '#f6f0e4' : '#1a1310';
