@@ -174,7 +174,7 @@
   /* ---------- طلب في خطوة واحدة ---------- */
   var order = document.getElementById('order');
   var orderForm = document.getElementById('orderForm');
-  var orderName = document.getElementById('orderName');
+  var orderPick = document.getElementById('orderPick');
   var orderMeta = document.getElementById('orderMeta');
   var orderNote = document.getElementById('orderNote');
   var count = 0, basket = document.getElementById('basket'), badge = document.getElementById('basketCount');
@@ -186,12 +186,14 @@
     var b = row ? row.querySelector('[data-price]') : null;
     return b ? b.textContent.trim() : '';
   }
+  function setMeta(name) {
+    if (orderMeta) orderMeta.textContent = 'كوب ٣٥٠ مل';
+  }
   function openOrder(name) {
     if (!order) return;
-    name = name || 'برتقال';
-    orderName.textContent = name;
-    var p = priceOf(name);
-    orderMeta.textContent = (p ? 'كوب ٣٥٠ مل · ' + p : 'كوب ٣٥٠ مل');
+    name = name || (orderPick && orderPick.value) || 'برتقال';
+    if (orderPick && orderPick.value !== name) orderPick.value = name;
+    setMeta(name);
     order.hidden = false;
     requestAnimationFrame(function () { order.classList.add('in'); });
     var f = orderForm.querySelector('input[name=name]');
@@ -218,26 +220,44 @@
       if (nm.length < 2) { orderNote.className = 'order__note'; orderNote.textContent = 'اكتب اسمك الأول.'; return; }
       if (!/^[0-9+\s()-]{8,}$/.test(ph)) { orderNote.className = 'order__note'; orderNote.textContent = 'الرقم ناقص — اكتبه كامل.'; return; }
       orderNote.className = 'order__note ok';
-      orderNote.textContent = 'وصلنا طلب ' + orderName.textContent + ' يا ' + nm + '. ده نموذج تجريبي.';
+      var picked = orderPick ? orderPick.value : 'برتقال';
+      orderNote.textContent = 'وصلنا طلب ' + picked + ' يا ' + nm + '. ده نموذج تجريبي — للطلب الحقيقي كلمنا 02 2575 0000.';
       orderForm.reset();
       setTimeout(closeOrder, 1800);
     });
   }
 
-  // كل زر "للطلب" بيفتح الشيت بالنوع بتاعه
-  [].forEach.call(document.querySelectorAll('.add'), function (b) {
+  // قايمة الأنواع في الشيت — نفس أصناف المنيو بأسعارها
+  var addBtns = [].slice.call(document.querySelectorAll('.add'));
+  if (orderPick) {
+    addBtns.forEach(function (b) {
+      var nm = b.getAttribute('data-name');
+      var o = document.createElement('option');
+      o.value = nm;
+      var pr = priceOf(nm);
+      o.textContent = pr ? nm + ' — ' + pr : nm;
+      orderPick.appendChild(o);
+    });
+    orderPick.addEventListener('change', function () { setMeta(orderPick.value); });
+    if (orderPick.options.length) setMeta(orderPick.value);
+  }
+
+  // كل زر "اطلب" بيفتح الشيت بالنوع بتاعه
+  var lastItem = '';
+  addBtns.forEach(function (b) {
     b.addEventListener('click', function () {
       count++;
+      lastItem = b.getAttribute('data-name');
       if (badge) badge.textContent = count;
       if (basket) { basket.classList.add('is-bump'); setTimeout(function () { basket.classList.remove('is-bump'); }, 260); }
-      openOrder(b.getAttribute('data-name'));
+      openOrder(lastItem);
     });
   });
 
   // زر "اطلب دلوقتي" في الغلاف + السلّة
   var heroCta = document.querySelector('.hero__foot .btn');
-  if (heroCta) heroCta.addEventListener('click', function (e) { e.preventDefault(); openOrder('برتقال'); });
-  if (basket) basket.addEventListener('click', function (e) { e.preventDefault(); openOrder('برتقال'); });
+  if (heroCta) heroCta.addEventListener('click', function (e) { e.preventDefault(); openOrder(lastItem || 'برتقال'); });
+  if (basket) basket.addEventListener('click', function (e) { e.preventDefault(); openOrder(lastItem || 'برتقال'); });
 
   // booking form
   var form = document.getElementById('book'), ok = document.getElementById('bookOk');
