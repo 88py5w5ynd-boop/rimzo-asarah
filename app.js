@@ -251,7 +251,7 @@
       if (bad) { bad.focus(); ok.textContent = 'محتاجين نعرف البيانات دي الأول.'; ok.classList.add('is-on'); return; }
       var plan = form.plan.value || 'أسبوعي';
       var cups = form.cups.value || '5';
-      ok.textContent = 'وصلنا اشتراكك ' + plan + ' — ' + cups + ' كوب. هنكلمك نأكد قبل أول كوب.';
+      ok.textContent = 'وصلنا اشتراكك ' + plan + '. عدد الأكواب: ' + cups + '. هنكلمك نأكد قبل أول كوب.';
       ok.classList.add('is-on');
       form.reset();
       form.cups.value = '5';

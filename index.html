@@ -116,7 +116,8 @@ font-size:11.5px;font-weight:500;color:var(--ink-2);letter-spacing:0}
 .body{margin:clamp(14px,2.4vh,26px) 0 0;font-size:clamp(14px,1.15vw,17px);line-height:1.75;
 color:var(--ink-2);max-width:34ch}
 .body--center{margin-inline:auto;text-align:center;color:rgba(246,240,228,.86);max-width:30ch}
-.lede{margin:0;font-size:clamp(14px,1.15vw,17px);line-height:1.75;color:var(--ink-2);font-weight:500}
+.lede{margin:0;font-size:clamp(14px,1.15vw,17px);line-height:1.75;color:var(--ink-2);font-weight:500;
+max-width:100%;word-break:normal;overflow-wrap:normal;hyphens:none}
 .nav{position:absolute;top:0;left:0;right:0;z-index:6;display:grid;grid-template-columns:1fr auto 1fr;
 align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) var(--pad) 0}
 .brand{display:flex;align-items:center;gap:8px;justify-self:start;color:var(--nav-ink);
@@ -271,7 +272,7 @@ border-top:1px solid rgba(246,240,228,.14)}
 font-size:clamp(30px,10.4vw,52px)}
 .hero__script{margin-left:5%;font-size:clamp(22px,6.4vw,30px)}
 .hero__base{flex-direction:column;align-items:stretch;gap:10px}
-.hero__foot{max-width:none;gap:12px;align-items:flex-start}
+.hero__foot{max-width:100%;min-width:0;gap:12px;align-items:flex-start}
 .hint{align-self:flex-end;font-size:10px}
 .block--side{max-width:100%;margin-top:0}
 .display{font-size:clamp(38px,11vw,60px)}
@@ -371,7 +372,7 @@ font-size:clamp(30px,10.4vw,52px)}
         </div>
         <div class="hero__base">
           <div class="hero__foot">
-            <p class="lede">برتقال معصور في اللحظة، من غير سكر ولا مية.<br>عصارة في وسط البلد من 2019.</p>
+            <p class="lede">بنعصر البرتقال في اللحظة، من غير سكر ولا مية.<br>بنعصر من 2019.</p>
             <a class="btn" href="#visit">اطلب دلوقتي</a>
           </div>
           <p class="hint">كمّل لتحت <i></i></p>
@@ -388,7 +389,7 @@ font-size:clamp(30px,10.4vw,52px)}
           <p class="eyebrow"><b>01</b><i></i><span>العصر</span></p>
           <h2 class="display">العصارة<br>اليدوية</h2>
           <p class="script script--over">على البارد</p>
-          <p class="body">بنعصر كل كوب قدامك على العصارة اليدوية. برتقال بلدي بيتقشّر في اللحظة، من غير مية ولا سكر ولا تلج.</p>
+          <p class="body">بنعصر كل كوب قدامك على العصارة اليدوية. البرتقال البلدي بيتقشّر في اللحظة، ومفيش مية ولا سكر ولا تلج.</p>
         </div>
       </div>
     </section>
@@ -410,7 +411,7 @@ font-size:clamp(30px,10.4vw,52px)}
         <div class="block block--side">
           <p class="eyebrow"><b>02</b><i></i><span>الصب</span></p>
           <h2 class="display">الصب<br>على مهلك</h2>
-          <p class="script script--over">بالراحة</p>
+          <p class="script script--over">قطرة قطرة</p>
         </div>
         <dl class="data">
           <div><dt>حرارة التقديم</dt><dd dir="ltr"><b data-count="temp">4</b><small>°C</small></dd></div>
@@ -427,7 +428,7 @@ font-size:clamp(30px,10.4vw,52px)}
       <div class="stage__copy">
         <div class="block block--side block--ghost">
           <p class="eyebrow"><b>02</b><i></i><span>الصب</span></p>
-          <h2 class="display">الصب<br>على مهلك</h2>
+          <h2 class="display">في<br>الكوب</h2>
         </div>
         <dl class="data">
           <div><dt>حرارة التقديم</dt><dd dir="ltr"><b data-count="temp">8</b><small>°C</small></dd></div>
@@ -454,7 +455,7 @@ font-size:clamp(30px,10.4vw,52px)}
       <div class="stage__frame"><img class="stage__img" data-src="img/table-960.webp" data-srcset="img/table-640.webp 640w, img/table-960.webp 960w, img/table-1300.webp 1300w" data-sizes="100vw" width="1300" height="867" alt="ترابيزة عصائر بأكواب مختلفة الألوان وفاكهة مقطعة" decoding="async"></div>
       <div class="stage__copy">
         <h2 class="display display--ghost display--top">كل موسم</h2>
-        <p class="stamp">عصارة — المعادي · الزمالك · سموحة</p>
+        <p class="stamp">عصارة في المعادي والزمالك وسموحة</p>
       </div>
     </section>
 
@@ -493,7 +494,7 @@ font-size:clamp(30px,10.4vw,52px)}
       </dl>
     </div>
     <form class="book" id="book" novalidate>
-      <p class="book__t">اشتراك عصارة الشهري</p>
+      <p class="book__t">اشتراك عصارة</p>
       <div class="book__row">
         <label>الخطة<select name="plan" required>
           <option value="أسبوعي">أسبوعي — 5 أكواب</option>
