@@ -348,10 +348,18 @@
         if (!f.value.trim()) bad = bad || f;
       });
       if (bad) { bad.focus(); ok.textContent = 'محتاجين نعرف البيانات دي الأول.'; ok.classList.add('is-on'); return; }
-      var plan = form.plan.value || 'أسبوعي';
-      var cups = form.cups.value || '5';
-      ok.textContent = 'وصلنا اشتراكك ' + plan + '. عدد الأكواب: ' + cups + '. هنكلمك نأكد قبل أول كوب.';
+      var ph = form.phone.value.trim();
+      if (!/^[0-9+\s()-]{8,}$/.test(ph)) { form.phone.focus(); ok.textContent = 'الرقم ناقص — اكتبه كامل.'; ok.classList.add('is-on'); return; }
+      var planSel = form.plan;
+      var plan = planSel && planSel.selectedIndex >= 0 ? planSel.options[planSel.selectedIndex].text : 'أسبوعي';
+      var cups = String(form.cups.value || '5').replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; });
+      var lines = ['اشتراك عصارة', 'الخطة: ' + plan, 'عدد الأكواب: ' + cups,
+                   'الاسم: ' + form.name.value.trim(), 'الموبايل: ' + ph];
+      var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+      ok.textContent = 'بنفتح واتساب بتفاصيل الاشتراك…';
       ok.classList.add('is-on');
+      var win = window.open(url, '_blank');
+      if (!win) window.location.href = url;
       form.reset();
       form.cups.value = '5';
     });
