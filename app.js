@@ -97,7 +97,11 @@
         // once a stage is fully covered, drop it so it stops compositing
         if (t > s.b) op = 0;
       }
-      if (op !== s.last) { s.el.style.opacity = op.toFixed(3); s.last = op; }
+      if (op !== s.last) {
+        s.el.style.opacity = op.toFixed(3);
+        s.last = op;
+        if (op > 0.35) { s.el.classList.add('is-live'); } else { s.el.classList.remove('is-live'); }
+      }
 
       if (t > s.a - 1.7) loadStage(s);
 
@@ -167,16 +171,73 @@
     b.addEventListener('click', function () { goTo(parseFloat(b.dataset.time)); });
   });
 
-  // basket
+  /* ---------- طلب في خطوة واحدة ---------- */
+  var order = document.getElementById('order');
+  var orderForm = document.getElementById('orderForm');
+  var orderName = document.getElementById('orderName');
+  var orderMeta = document.getElementById('orderMeta');
+  var orderNote = document.getElementById('orderNote');
   var count = 0, basket = document.getElementById('basket'), badge = document.getElementById('basketCount');
+
+  function priceOf(name) {
+    var btn = document.querySelector('.add[data-name="' + name + '"]');
+    if (!btn) return '';
+    var row = btn.parentNode;
+    var b = row ? row.querySelector('[data-price]') : null;
+    return b ? b.textContent.trim() : '';
+  }
+  function openOrder(name) {
+    if (!order) return;
+    name = name || 'برتقال';
+    orderName.textContent = name;
+    var p = priceOf(name);
+    orderMeta.textContent = (p ? 'كوب ٣٥٠ مل · ' + p : 'كوب ٣٥٠ مل');
+    order.hidden = false;
+    requestAnimationFrame(function () { order.classList.add('in'); });
+    var f = orderForm.querySelector('input[name=name]');
+    if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 280);
+  }
+  function closeOrder() {
+    if (!order) return;
+    order.classList.remove('in');
+    setTimeout(function () { order.hidden = true; }, 210);
+  }
+  if (order) {
+    order.addEventListener('click', function (e) {
+      if (e.target.hasAttribute('data-close')) closeOrder();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !order.hidden) closeOrder();
+    });
+  }
+  if (orderForm) {
+    orderForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var nm = orderForm.name.value.trim();
+      var ph = orderForm.phone.value.trim();
+      if (nm.length < 2) { orderNote.className = 'order__note'; orderNote.textContent = 'اكتب اسمك الأول.'; return; }
+      if (!/^[0-9+\s()-]{8,}$/.test(ph)) { orderNote.className = 'order__note'; orderNote.textContent = 'الرقم ناقص — اكتبه كامل.'; return; }
+      orderNote.className = 'order__note ok';
+      orderNote.textContent = 'وصلنا طلب ' + orderName.textContent + ' يا ' + nm + '. ده نموذج تجريبي.';
+      orderForm.reset();
+      setTimeout(closeOrder, 1800);
+    });
+  }
+
+  // كل زر "للطلب" بيفتح الشيت بالنوع بتاعه
   [].forEach.call(document.querySelectorAll('.add'), function (b) {
     b.addEventListener('click', function () {
       count++;
-      badge.textContent = count;
-      basket.classList.add('is-bump');
-      setTimeout(function () { basket.classList.remove('is-bump'); }, 260);
+      if (badge) badge.textContent = count;
+      if (basket) { basket.classList.add('is-bump'); setTimeout(function () { basket.classList.remove('is-bump'); }, 260); }
+      openOrder(b.getAttribute('data-name'));
     });
   });
+
+  // زر "اطلب دلوقتي" في الغلاف + السلّة
+  var heroCta = document.querySelector('.hero__foot .btn');
+  if (heroCta) heroCta.addEventListener('click', function (e) { e.preventDefault(); openOrder('برتقال'); });
+  if (basket) basket.addEventListener('click', function (e) { e.preventDefault(); openOrder('برتقال'); });
 
   // booking form
   var form = document.getElementById('book'), ok = document.getElementById('bookOk');
@@ -203,6 +264,9 @@
 
   measure();
   paint();
+  /* الستارة متقعدش قدام أول شاشة — تختفي على طول */
+  loader.style.transition = 'opacity .25s ease';
+  loader.classList.add('is-off');
   // deep link to a beat: index.html?t=3.5
   var qs = new URLSearchParams(location.search).get('t');
   if (qs !== null && !isNaN(parseFloat(qs))) {

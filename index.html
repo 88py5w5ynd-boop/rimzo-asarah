@@ -81,6 +81,8 @@ transform:scale(var(--zoom,1)) translateY(var(--shift,0px))}
 .stage__copy{position:absolute;inset:0;z-index:2;padding:calc(74px + env(safe-area-inset-top)) var(--pad) var(--pad-b);
 display:flex;flex-direction:column;pointer-events:none}
 .stage__copy>*{pointer-events:auto}
+.stage:not(.is-live){pointer-events:none}
+.stage:not(.is-live) .stage__copy>*{pointer-events:none}
 .stage--warm{background:#2a1710}
 .stage[data-stage="hero"] .stage__copy{background:linear-gradient(to top,rgba(233,226,215,.97) 0%,rgba(233,226,215,.80) 9%,rgba(233,226,215,.28) 17%,rgba(233,226,215,0) 26%)}
 .stage--warm .stage__copy{background:linear-gradient(to bottom,rgba(28,12,6,.52) 0%,rgba(28,12,6,.10) 26%,rgba(28,12,6,.02) 52%,rgba(28,12,6,.55) 100%)}
@@ -294,6 +296,32 @@ font-size:clamp(30px,10.4vw,52px)}
 .hint i{animation:none}
 .stage__img{transform:none}
 }
+
+/* ---------- طلب في خطوة واحدة ---------- */
+.order{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center}
+.order[hidden]{display:none}
+.order__back{position:absolute;inset:0;background:rgba(26,19,16,.45);opacity:0;transition:opacity .2s ease}
+.order__box{position:relative;width:100%;max-width:520px;margin:0 auto;background:var(--bone);
+  border-top:1px solid rgba(26,19,16,.12);padding:18px var(--pad) calc(16px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;gap:9px;transform:translateY(18px);opacity:0;
+  transition:transform .22s cubic-bezier(.22,.61,.36,1),opacity .22s ease}
+.order.in .order__back{opacity:1}
+.order.in .order__box{transform:none;opacity:1}
+.order__k{margin:0;font-size:10px;letter-spacing:.14em;color:var(--clay);font-weight:600}
+.order__name{margin:0;font-family:'Alex',serif;font-size:26px;line-height:1.2;color:var(--ink)}
+.order__meta{margin:0;font-size:12.5px;color:#6b5f55}
+.order__f{display:flex;flex-direction:column;gap:3px}
+.order__f > span{font-size:10px;color:#7a6d62}
+.order__f input{appearance:none;width:100%;background:transparent;border:0;border-bottom:1px solid rgba(26,19,16,.18);
+  color:var(--ink);font-family:inherit;font-size:15px;padding:7px 0;border-radius:0}
+.order__f input:focus{outline:none;border-bottom-color:var(--clay)}
+.order__go{margin-top:5px;padding:13px;background:var(--clay);color:#fff;border:0;border-radius:999px;
+  font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.order__note{margin:0;font-size:10.5px;color:#8a7d72;text-align:center}
+.order__note.ok{color:var(--clay-deep)}
+.order__x{position:absolute;top:6px;inset-inline-end:8px;background:none;border:0;color:#8a7d72;
+  font-size:22px;line-height:1;padding:8px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.order__back,.order__box{transition:none}.order__box{transform:none}}
 </style>
 </head>
 <body>
@@ -343,7 +371,7 @@ font-size:clamp(30px,10.4vw,52px)}
         </div>
         <div class="hero__base">
           <div class="hero__foot">
-            <p class="lede">برتقال معصور في اللحظة، من غير سكر ولا مية.<br>عصارة فاتحة في وسط البلد من 2019.</p>
+            <p class="lede">برتقال معصور في اللحظة، من غير سكر ولا مية.<br>عصارة في وسط البلد من 2019.</p>
             <a class="btn" href="#visit">اطلب دلوقتي</a>
           </div>
           <p class="hint">كمّل لتحت <i></i></p>
@@ -360,7 +388,7 @@ font-size:clamp(30px,10.4vw,52px)}
           <p class="eyebrow"><b>01</b><i></i><span>العصر</span></p>
           <h2 class="display">العصارة<br>اليدوية</h2>
           <p class="script script--over">على البارد</p>
-          <p class="body">بنعصر كل كوب قدامك على العصارة اليدوية — برتقال بلدي بيتقشّر في اللحظة، من غير مية ولا سكر ولا تلج يخفف الطعم.</p>
+          <p class="body">بنعصر كل كوب قدامك على العصارة اليدوية. برتقال بلدي بيتقشّر في اللحظة، من غير مية ولا سكر ولا تلج.</p>
         </div>
       </div>
     </section>
@@ -380,8 +408,8 @@ font-size:clamp(30px,10.4vw,52px)}
       <div class="stage__frame"><img class="stage__img" data-src="img/pour-960.webp" data-srcset="img/pour-640.webp 640w, img/pour-960.webp 960w, img/pour-1300.webp 1300w" data-sizes="100vw" width="1300" height="867" alt="كنكة عصير بتصبّ برتقال في كوب على ترابيزة خشب" decoding="async"></div>
       <div class="stage__copy">
         <div class="block block--side">
-          <p class="eyebrow"><b>02</b><i></i><span>الخلط</span></p>
-          <h2 class="display">الخلط<br>على مهلك</h2>
+          <p class="eyebrow"><b>02</b><i></i><span>الصب</span></p>
+          <h2 class="display">الصب<br>على مهلك</h2>
           <p class="script script--over">بالراحة</p>
         </div>
         <dl class="data">
@@ -398,8 +426,8 @@ font-size:clamp(30px,10.4vw,52px)}
       <div class="stage__frame"><img class="stage__img" data-src="img/stream-960.webp" data-srcset="img/stream-640.webp 640w, img/stream-960.webp 960w, img/stream-1300.webp 1300w" data-sizes="100vw" width="1300" height="867" alt="عصير برتقال بينزل في الكوب" decoding="async"></div>
       <div class="stage__copy">
         <div class="block block--side block--ghost">
-          <p class="eyebrow"><b>02</b><i></i><span>الخلط</span></p>
-          <h2 class="display">الخلط<br>على مهلك</h2>
+          <p class="eyebrow"><b>02</b><i></i><span>الصب</span></p>
+          <h2 class="display">الصب<br>على مهلك</h2>
         </div>
         <dl class="data">
           <div><dt>حرارة التقديم</dt><dd dir="ltr"><b data-count="temp">8</b><small>°C</small></dd></div>
@@ -465,7 +493,7 @@ font-size:clamp(30px,10.4vw,52px)}
       </dl>
     </div>
     <form class="book" id="book" novalidate>
-      <p class="book__t">اشتراك عصارة الصحي</p>
+      <p class="book__t">اشتراك عصارة الشهري</p>
       <div class="book__row">
         <label>الخطة<select name="plan" required>
           <option value="أسبوعي">أسبوعي — 5 أكواب</option>
@@ -486,6 +514,26 @@ font-size:clamp(30px,10.4vw,52px)}
     <span class="foot__credit">تصميم وتطوير · رمزو</span>
   </footer>
 </section>
+
+
+<!-- ===================== طلب في خطوة واحدة ===================== -->
+<div class="order" id="order" hidden>
+  <div class="order__back" data-close></div>
+  <form class="order__box" id="orderForm" novalidate>
+    <button class="order__x" type="button" data-close aria-label="اقفل">&times;</button>
+    <p class="order__k">طلب كوب</p>
+    <h2 class="order__name" id="orderName">برتقال</h2>
+    <p class="order__meta" id="orderMeta"></p>
+    <label class="order__f"><span>الاسم</span>
+      <input name="name" autocomplete="name" placeholder="اسمك" required></label>
+    <label class="order__f"><span>الموبايل</span>
+      <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required></label>
+    <label class="order__f"><span>العنوان</span>
+      <input name="addr" autocomplete="street-address" placeholder="المعادي، شارع ٩، رقم العمارة"></label>
+    <button class="order__go" type="submit">ابعت الطلب</button>
+    <p class="order__note" id="orderNote">نموذج تجريبي — مفيش طلب حقيقي ومفيش بيانات بتتبعت لحد.</p>
+  </form>
+</div>
 
 <script src="app.js" defer></script>
 <script src="prices.js" defer></script>
