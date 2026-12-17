@@ -1,0 +1,43 @@
+{
+  "site": "asarah",
+  "currency": "ج.م",
+  "items": [
+    {
+      "id": "orange",
+      "name": "برتقال",
+      "section": "المنيو",
+      "price": 35
+    },
+    {
+      "id": "mango",
+      "name": "مانجو",
+      "section": "المنيو",
+      "price": 55
+    },
+    {
+      "id": "lemon",
+      "name": "ليمون بالنعناع",
+      "section": "المنيو",
+      "price": 40
+    },
+    {
+      "id": "guava",
+      "name": "جوافة",
+      "section": "المنيو",
+      "price": 40
+    },
+    {
+      "id": "strawberry",
+      "name": "فراولة",
+      "section": "المنيو",
+      "price": 50
+    },
+    {
+      "id": "cane",
+      "name": "قصب",
+      "section": "المنيو",
+      "price": 25
+    }
+  ],
+  "updated": "2026-12-17"
+}
