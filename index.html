@@ -13,12 +13,9 @@
 @font-face{font-family:Alex;src:url(fonts/alex-ar.woff2) format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:Alex;src:url(fonts/alex-lat.woff2) format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0020-007E,U+00A0,U+00B0,U+00B7,U+2014,U+2019,U+2192,U+060C}
 @font-face{font-family:PlexAr;src:url(fonts/plex-ar-400.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
-@font-face{font-family:PlexAr;src:url(fonts/plex-ar-500.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:PlexAr;src:url(fonts/plex-ar-600.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:PlexAr;src:url(fonts/plex-lat-400.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0020-007E,U+00A0,U+00B0,U+00B7,U+2014,U+2019,U+2192,U+060C}
-@font-face{font-family:PlexAr;src:url(fonts/plex-lat-500.woff2) format('woff2');font-weight:500;font-display:swap;unicode-range:U+0020-007E,U+00A0,U+00B0,U+00B7,U+2014,U+2019,U+2192,U+060C}
 @font-face{font-family:PlexAr;src:url(fonts/plex-lat-600.woff2) format('woff2');font-weight:600;font-display:swap;unicode-range:U+0020-007E,U+00A0,U+00B0,U+00B7,U+2014,U+2019,U+2192,U+060C}
-@font-face{font-family:Ruqaa;src:url(fonts/ruqaa-ar.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
 :root{
 --bone:#e9e2d7;
 --bone-deep:#ddd3c4;
@@ -53,7 +50,7 @@ a{color:inherit;text-decoration:none}
 ::selection{background:var(--clay);color:#fff}
 .loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bone);
 transition:opacity .7s ease .15s,visibility .7s}
-.loader span{font-family:Ruqaa,serif;font-size:clamp(30px,7vw,54px);color:var(--ink);opacity:0;animation:fadeUp .9s ease .1s forwards}
+.loader span{font-family:Alex,serif;font-size:clamp(30px,7vw,54px);color:var(--ink);opacity:0;animation:fadeUp .9s ease .1s forwards}
 .loader.is-off{opacity:0;visibility:hidden}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:.92;transform:none}}
 .track{position:relative;height:calc(8 * 118vh)}
@@ -104,11 +101,11 @@ font-size:clamp(32px,6vw,96px);color:rgba(246,240,228,.82);opacity:.72;
 text-shadow:0 2px 30px rgba(20,8,3,.45)}
 .display--ghost{color:var(--cream)}
 .display em.script{font-style:normal;font-weight:400;display:inline-block;transform:translateY(-.06em);margin-inline-start:.16em;max-width:100%}
-.script{font-family:Ruqaa,serif;font-weight:400;color:var(--clay-deep);margin:0;line-height:1.25}
+.script{font-family:Alex,serif;font-weight:400;color:var(--clay-deep);margin:0;line-height:1.25}
 .script--over{position:relative;margin-top:clamp(10px,1.8vh,20px);font-size:clamp(24px,3.6vw,56px);
 padding-inline-start:.4em;opacity:.95}
 .eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 clamp(12px,2vh,26px);
-font-size:11.5px;font-weight:500;color:var(--ink-2);letter-spacing:0}
+font-size:11.5px;font-weight:600;color:var(--ink-2);letter-spacing:0}
 .eyebrow b{font-weight:600;font-variant-numeric:tabular-nums}
 .eyebrow i{display:block;width:clamp(22px,3vw,44px);height:1px;background:currentColor;opacity:.5}
 .eyebrow span{opacity:.85}
@@ -230,7 +227,7 @@ gap:clamp(32px,6vw,96px);align-items:start;padding-bottom:clamp(40px,8vh,90px)}
 padding-bottom:clamp(14px,2.2vh,20px);border-bottom:1px solid rgba(246,240,228,.14)}
 .facts dt{font-size:11px;color:rgba(246,240,228,.55)}
 .facts dd{margin:0;font-size:clamp(14px,1.25vw,17px);line-height:1.6;color:var(--cream)}
-.facts a{border-bottom:1px solid rgba(246,240,228,.35)}
+.facts a{border-bottom:1px solid rgba(246,240,228,.35);display:inline-block;unicode-bidi:isolate}
 .book{background:rgba(246,240,228,.055);border:1px solid rgba(246,240,228,.16);border-radius:16px;
 padding:clamp(18px,2.6vw,30px);display:flex;flex-direction:column;gap:12px;
 -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -256,7 +253,7 @@ background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-left:34px}
 .foot{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;
 gap:16px;padding:clamp(18px,3vh,28px) 0 calc(clamp(18px,3vh,28px) + env(safe-area-inset-bottom));
 border-top:1px solid rgba(246,240,228,.14)}
-.foot__brand{font-family:Ruqaa,serif;font-size:22px;color:var(--cream);opacity:.9}
+.foot__brand{font-family:Alex,serif;font-size:22px;color:var(--cream);opacity:.9}
 .foot__credit{font-size:11.5px;color:rgba(246,240,228,.55)}
 @media (max-width:760px){
 :root{--objW:100vw;--objH:42svh;--pad:20px;--pad-b:clamp(18px,3.2vh,30px)}
@@ -365,6 +362,63 @@ font-size:clamp(26px,8.8vw,46px);padding-inline:6px;max-width:100%}
 .basket__t{font-size:12.5px}
 .stage__amb{filter:blur(26px) saturate(1.02) brightness(1.04)}
 }
+
+/* ---------- موبايل: نص ١٦px، أهداف لمس ٤٤px، هيدر بيتسكرول ---------- */
+@media (max-width:760px){
+body{font-size:16px}
+/* موبايل: شيت الطلب */
+.order__k{font-size:14px;letter-spacing:.06em}
+.order__x{min-width:44px;min-height:44px;font-size:22px;display:grid;place-items:center}
+.order__pick{font-size:16px;min-height:48px}
+.order__line{font-size:16px}
+.order__line button{font-size:20px}
+.order__empty{font-size:16px}
+.order__total{font-size:18px}
+.order__hint{font-size:16px}
+.order__meta{font-size:16px}
+.order__f>span{font-size:14px}
+.order__f input{font-size:16px;min-height:48px}
+.order__go{font-size:16px;min-height:48px}
+.order__note{font-size:14px}
+
+.eyebrow{font-size:14px}
+.nav{padding-top:calc(10px + env(safe-area-inset-top));column-gap:8px}
+.brand{font-size:16px;min-height:44px}
+.navpill{overflow-x:auto;max-width:100%;min-width:0;justify-self:stretch;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.navpill::-webkit-scrollbar{display:none}
+.navpill>*{font-size:16px;padding:0 12px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.basket{font-size:16px;min-height:44px;padding:0 8px 0 14px}
+.basket__t{font-size:16px}
+.basket__n{min-width:22px;height:22px;font-size:14px}
+.eyebrow{font-size:16px}
+.data dd small{font-size:16px}
+.stamp{font-size:16px}
+.btn{font-size:16px;min-height:46px;padding:12px 24px}
+.hint{font-size:14px}
+.eyebrow span{opacity:.85}
+.lede{font-size:16px}
+.body{font-size:16px}
+.pour-note{font-size:16px}
+.data dt{font-size:14px}
+.data dd{font-size:clamp(26px,7.4vw,34px)}
+.tick{font-size:16px}
+.tick b{font-size:20px}
+.stamp{font-size:16px}
+.card{width:152px}
+.card h3{font-size:16px}
+.card__row b{font-size:16px}
+.foot__credit{font-size:14px;line-height:1.7}
+.book__sub{font-size:16px}
+.facts dt{font-size:14px}
+.facts dd{font-size:16px}
+.stage__copy{padding-top:calc(96px + env(safe-area-inset-top))}
+.display,.display--center,.display--top,.display--med,.display--huge{line-height:1.12}
+.display{font-size:clamp(26px,7.4vw,40px)}
+.display--center{font-size:clamp(24px,6.8vw,36px)}
+.display--huge{font-size:clamp(34px,10vw,64px)}
+.hero__words{line-height:.98}
+.navpill{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(to left,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
+}
 </style>
 </head>
 <body>
@@ -406,7 +460,7 @@ font-size:clamp(26px,8.8vw,46px);padding-inline:6px;max-width:100%}
     <!-- 01 · HERO · 0.00 – 1.40s -->
     <section class="stage stage--light" id="hero" data-stage="hero" data-a="0" data-b="1.40" aria-label="اطلب عصيرك">
       <div class="stage__amb"></div>
-      <div class="stage__frame"><img class="stage__img" src="img/hero-960.webp" srcset="img/hero-640.webp 640w, img/hero-960.webp 960w, img/hero-1300.webp 1300w" sizes="(max-width:760px) 100vw, 1060px" width="1300" height="867" alt="كوب عصير برتقال طازة على خلفية بيج" fetchpriority="high" decoding="async"></div>
+      <div class="stage__frame"><img class="stage__img" src="img/hero-960.webp" srcset="img/hero-640.webp 640w, img/hero-960.webp 960w, img/hero-1300.webp 1300w" sizes="(max-width:760px) 100vw, 1060px" width="1200" height="800" alt="كوب عصير برتقال طازة على خلفية بيج" fetchpriority="high" decoding="async"></div>
       <div class="stage__copy">
         <div class="hero__center">
           <h1 class="hero__words"><span>اطلب</span><span>عصيرك</span></h1>
@@ -414,7 +468,7 @@ font-size:clamp(26px,8.8vw,46px);padding-inline:6px;max-width:100%}
         </div>
         <div class="hero__base">
           <div class="hero__foot">
-            <p class="lede">بنعصر البرتقال في اللحظة، من غير سكر ولا مية.<br>من ٢٠١٩ — فروع في المعادي والزمالك وسموحة.</p>
+            <p class="lede">عصير معصور في اللحظة، من غير سكر ولا مية ولا تلج.<br>الكوب من ٢٥ ج.م — وتلات فروع في القاهرة والإسكندرية.</p>
             <a class="btn" href="#visit">اطلب دلوقتي</a>
           </div>
           <p class="hint">كمّل لتحت <i></i></p>
@@ -425,12 +479,12 @@ font-size:clamp(26px,8.8vw,46px);padding-inline:6px;max-width:100%}
     <!-- 02 · 01 — العصر · 1.40 – 2.55s -->
     <section class="stage stage--light stage--side" data-stage="grind" data-a="1.40" data-b="2.55">
       <div class="stage__amb"></div>
-      <div class="stage__frame"><img class="stage__img" src="img/grind-960.webp" srcset="img/grind-640.webp 640w, img/grind-960.webp 960w, img/grind-1300.webp 1300w" sizes="100vw" width="1300" height="867" alt="عصارة برتقال يدوية نحاسية وجنبها برتقال مقشّر" decoding="async"></div>
+      <div class="stage__frame"><img class="stage__img" src="img/grind-960.webp" srcset="img/grind-640.webp 640w, img/grind-960.webp 960w, img/grind-1300.webp 1300w" sizes="100vw" width="1200" height="800" alt="عصارة برتقال يدوية نحاسية وجنبها برتقال مقشّر" decoding="async"></div>
       <div class="stage__copy">
         <div class="block block--side">
           <p class="eyebrow"><b>01</b><i></i><span>العصر</span></p>
           <h2 class="display">العصارة<br>اليدوية</h2>
-          <p class="script script--over">على البارد</p>
+          <p class="script script--over">برتقال بلدي</p>
           <p class="body">بنعصر كل كوب قدامك على العصارة اليدوية. البرتقال البلدي بيتقشّر في اللحظة، ومفيش مية ولا سكر ولا تلج.</p>
         </div>
       </div>
@@ -439,27 +493,27 @@ font-size:clamp(26px,8.8vw,46px);padding-inline:6px;max-width:100%}
     <!-- 03 · drops · 2.55 – 3.50s -->
     <section class="stage stage--light" data-stage="grounds" data-a="2.55" data-b="3.50">
       <div class="stage__amb"></div>
-      <div class="stage__frame"><img class="stage__img" data-src="img/grounds-960.webp" data-srcset="img/grounds-640.webp 640w, img/grounds-960.webp 960w, img/grounds-1300.webp 1300w" data-sizes="100vw" width="1300" height="867" alt="عصير برتقال بينزل رشاش في كوب" decoding="async"></div>
+      <div class="stage__frame"><img class="stage__img" data-src="img/grounds-960.webp" data-srcset="img/grounds-640.webp 640w, img/grounds-960.webp 960w, img/grounds-1300.webp 1300w" data-sizes="100vw" width="1200" height="800" alt="عصير برتقال بينزل رشاش في كوب" decoding="async"></div>
       <div class="stage__copy">
-        <p class="tick"><span>عصرة أولى</span><b>100%</b></p>
+        <p class="tick"><span>سكر مضاف</span><b>٠</b></p>
       </div>
     </section>
 
     <!-- 04 · 02 — الخلط · 3.50 – 5.25s -->
     <section class="stage stage--warm stage--side" data-stage="pour" data-a="3.50" data-b="5.25">
       <div class="stage__amb"></div>
-      <div class="stage__frame"><img class="stage__img" data-src="img/pour-960.webp" data-srcset="img/pour-640.webp 640w, img/pour-960.webp 960w, img/pour-1300.webp 1300w" data-sizes="100vw" width="1300" height="867" alt="كنكة عصير بتصبّ برتقال في كوب على ترابيزة خشب" decoding="async"></div>
+      <div class="stage__frame"><img class="stage__img" data-src="img/pour-960.webp" data-srcset="img/pour-640.webp 640w, img/pour-960.webp 960w, img/pour-1300.webp 1300w" data-sizes="100vw" width="1200" height="800" alt="كنكة عصير بتصبّ برتقال في كوب على ترابيزة خشب" decoding="async"></div>
       <div class="stage__copy">
         <div class="block block--side">
           <p class="eyebrow"><b>02</b><i></i><span>الصب</span></p>
-          <h2 class="display">الصب<br>على مهلك</h2>
-          <p class="script script--over">قطرة قطرة</p>
-          <p class="pour-note">برتقال — كوب صغير ٣٥٠ مل</p>
+          <h2 class="display">الصب<br>في الكوب</h2>
+          <p class="script script--over">كوب ٣٥٠ مل</p>
+          <p class="pour-note">برتقال — ٣٥ ج.م للكوب</p>
         </div>
         <dl class="data">
-          <div><dt>حرارة التقديم</dt><dd dir="ltr"><b data-count="temp">4</b><small>°C</small></dd></div>
-          <div><dt>الفاكهة</dt><dd dir="ltr"><b data-count="gram">180</b><small>g</small></dd></div>
-          <div><dt>وقت العصر</dt><dd dir="ltr"><b data-count="time">0:20</b></dd></div>
+          <div><dt>الحجم</dt><dd>٣٥٠<small>مل</small></dd></div>
+          <div><dt>السعر</dt><dd>٣٥<small>ج.م</small></dd></div>
+          <div><dt>سكر مضاف</dt><dd>٠</dd></div>
         </dl>
       </div>
     </section>
@@ -467,17 +521,17 @@ font-size:clamp(26px,8.8vw,46px);padding-inline:6px;max-width:100%}
     <!-- 05 · pour close · 5.25 – 5.95s -->
     <section class="stage stage--warm stage--side" data-stage="stream" data-a="5.25" data-b="5.95">
       <div class="stage__amb"></div>
-      <div class="stage__frame"><img class="stage__img" data-src="img/stream-960.webp" data-srcset="img/stream-640.webp 640w, img/stream-960.webp 960w, img/stream-1300.webp 1300w" data-sizes="100vw" width="1300" height="867" alt="عصير برتقال بينزل في الكوب" decoding="async"></div>
+      <div class="stage__frame"><img class="stage__img" data-src="img/stream-960.webp" data-srcset="img/stream-640.webp 640w, img/stream-960.webp 960w, img/stream-1300.webp 1300w" data-sizes="100vw" width="1200" height="800" alt="عصير برتقال بينزل في الكوب" decoding="async"></div>
       <div class="stage__copy">
         <div class="block block--side block--ghost">
-          <p class="eyebrow"><b>02</b><i></i><span>الصب</span></p>
-          <h2 class="display">في<br>الكوب</h2>
-          <p class="pour-note">برتقال — كوب كبير ٥٠٠ مل</p>
+          <p class="eyebrow"><b>02</b><i></i><span>التقديم</span></p>
+          <h2 class="display">الكوب<br>الكبير</h2>
+          <p class="pour-note">برتقال — ٤٥ ج.م للكوب</p>
         </div>
         <dl class="data">
-          <div><dt>حرارة التقديم</dt><dd dir="ltr"><b data-count="temp">4</b><small>°C</small></dd></div>
-          <div><dt>الفاكهة</dt><dd dir="ltr"><b data-count="gram">320</b><small>g</small></dd></div>
-          <div><dt>وقت العصر</dt><dd dir="ltr"><b data-count="time">1:30</b></dd></div>
+          <div><dt>الحجم</dt><dd>٥٠٠<small>مل</small></dd></div>
+          <div><dt>السعر</dt><dd>٤٥<small>ج.م</small></dd></div>
+          <div><dt>سكر مضاف</dt><dd>٠</dd></div>
         </dl>
       </div>
     </section>
@@ -485,7 +539,7 @@ font-size:clamp(26px,8.8vw,46px);padding-inline:6px;max-width:100%}
     <!-- 06 · 03 — كل موسم · 5.95 – 7.30s -->
     <section class="stage stage--dark stage--scene" data-stage="drop" data-a="5.95" data-b="7.30">
       <div class="stage__amb"></div>
-      <div class="stage__frame"><img class="stage__img" data-src="img/drop-960.webp" data-srcset="img/drop-640.webp 640w, img/drop-960.webp 960w, img/drop-1300.webp 1300w" data-sizes="100vw" width="1300" height="867" alt="كوب عصير رمان غامق من فوق على خشب داكن" decoding="async"></div>
+      <div class="stage__frame"><img class="stage__img" data-src="img/drop-960.webp" data-srcset="img/drop-640.webp 640w, img/drop-960.webp 960w, img/drop-1300.webp 1300w" data-sizes="100vw" width="1200" height="800" alt="كوب عصير رمان غامق من فوق على خشب داكن" decoding="async"></div>
       <div class="stage__copy">
         <p class="eyebrow eyebrow--center"><b>03</b><i></i><span>الموسم</span></p>
         <h2 class="display display--huge">كل موسم</h2>
@@ -496,17 +550,17 @@ font-size:clamp(26px,8.8vw,46px);padding-inline:6px;max-width:100%}
     <!-- 07 · الترابيزة · 7.30 – 8.45s -->
     <section class="stage stage--warm stage--scene" data-stage="table" data-a="7.30" data-b="8.45">
       <div class="stage__amb"></div>
-      <div class="stage__frame"><img class="stage__img" data-src="img/table-960.webp" data-srcset="img/table-640.webp 640w, img/table-960.webp 960w, img/table-1300.webp 1300w" data-sizes="100vw" width="1300" height="867" alt="ترابيزة عصائر بأكواب مختلفة الألوان وفاكهة مقطعة" decoding="async"></div>
+      <div class="stage__frame"><img class="stage__img" data-src="img/table-960.webp" data-srcset="img/table-640.webp 640w, img/table-960.webp 960w, img/table-1300.webp 1300w" data-sizes="100vw" width="1200" height="800" alt="ترابيزة عصائر بأكواب مختلفة الألوان وفاكهة مقطعة" decoding="async"></div>
       <div class="stage__copy">
-        <h2 class="display display--ghost display--top">كل موسم</h2>
-        <p class="stamp">عصارة في المعادي والزمالك وسموحة</p>
+        <h2 class="display display--ghost display--top">الفروع</h2>
+        <p class="stamp">المنيو من ٢٥ ج.م</p>
       </div>
     </section>
 
     <!-- 08 · 04 — المنيو · 8.45 – 9.87s -->
     <section class="stage stage--warm stage--scene" data-stage="menu" data-a="8.45" data-b="9.87">
       <div class="stage__amb"></div>
-      <div class="stage__frame"><img class="stage__img stage__img--back" data-src="img/table-960.webp" data-srcset="img/table-640.webp 640w, img/table-960.webp 960w, img/table-1300.webp 1300w" data-sizes="100vw" width="1300" height="867" alt="ترابيزة عصائر بأكواب ملونة وفاكهة مقطعة" decoding="async"></div>
+      <div class="stage__frame"><img class="stage__img stage__img--back" data-src="img/table-960.webp" data-srcset="img/table-640.webp 640w, img/table-960.webp 960w, img/table-1300.webp 1300w" data-sizes="100vw" width="1200" height="800" alt="ترابيزة عصائر بأكواب ملونة وفاكهة مقطعة" decoding="async"></div>
       <div class="stage__copy">
         <p class="eyebrow eyebrow--center"><b>04</b><i></i><span>المنيو</span></p>
         <h2 class="display display--center">اختار <em class="script">عصيرك</em></h2>
@@ -534,8 +588,8 @@ font-size:clamp(26px,8.8vw,46px);padding-inline:6px;max-width:100%}
       <dl class="facts">
         <div><dt>الميعاد</dt><dd>كل يوم من ٩ الصبح لـ ١ بعد نص الليل</dd></div>
         <div><dt>الفروع</dt><dd>المعادي — ١٢ شارع ٩<br>الزمالك — ٥ شارع البرازيل<br>سموحة — ٢٠ شارع فوزي معاذ</dd></div>
-        <div><dt>التليفون</dt><dd><a href="tel:+2030000000">03 000 0000</a></dd></div>
-        <div><dt>واتساب</dt><dd><a href="https://wa.me/201000000000" target="_blank" rel="noopener">0100 000 0000</a></dd></div>
+        <div><dt>التليفون</dt><dd><a href="tel:+2030000000" dir="ltr">03 000 0000</a></dd></div>
+        <div><dt>واتساب</dt><dd><a href="https://wa.me/201000000000" target="_blank" rel="noopener" dir="ltr">0100 000 0000</a></dd></div>
         <div><dt>الاستلام</dt><dd>من أي فرع من التلاتة</dd></div>
         <div><dt>التوصيل</dt><dd>بيتظبط على واتساب حسب المنطقة</dd></div>
       </dl>
@@ -560,7 +614,7 @@ font-size:clamp(26px,8.8vw,46px);padding-inline:6px;max-width:100%}
   </div>
   <footer class="foot">
     <span class="foot__brand">عصارة</span>
-    <span class="foot__credit">المعادي · الزمالك · سموحة</span>
+    <span class="foot__credit">المعادي · الزمالك · سموحة<br>تصميم وتطوير · رمزو</span>
   </footer>
 </section>
 
