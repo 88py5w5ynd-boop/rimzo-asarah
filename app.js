@@ -75,8 +75,16 @@
   } else { loadVisit(); }
   function ease(t) { return t * t * (3 - 2 * t); }
 
+  var trackVisible = true;
+  if ('IntersectionObserver' in window && track) {
+    new IntersectionObserver(function (es) {
+      trackVisible = es[0].isIntersecting;
+    }, { rootMargin: '200px' }).observe(track);
+  }
+
   function paint() {
     ticking = false;
+    if (document.hidden || !trackVisible) return;
     var y = window.scrollY || window.pageYOffset;
     var p = clamp(y / range, 0, 1);
     var t = p * TOTAL;
