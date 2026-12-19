@@ -354,8 +354,8 @@ p{margin:0}
   var line = document.getElementById('shipLine');
   if (line) {
     var parts = [];
-    if (sh.cost !== undefined && sh.cost !== '' && sh.cost !== null) parts.push('التوصيل ' + sh.cost + ' ج.م');
-    if (sh.freeOver) parts.push('مجاني فوق ' + sh.freeOver + ' ج.م');
+    if (sh.cost !== undefined && sh.cost !== '' && sh.cost !== null) parts.push('التوصيل ' + arNum(sh.cost) + ' ج.م');
+    if (sh.freeOver) parts.push('مجاني فوق ' + arNum(sh.freeOver) + ' ج.م');
     if (sh.note) parts.push(sh.note);
     line.textContent = parts.join(' · ');
   }
