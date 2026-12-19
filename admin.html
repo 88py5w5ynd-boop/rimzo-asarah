@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة الإدارة — عصارة</title>
+<style>
+  :root{--ink:#1d1b18;--muted:#6f6a63;--line:#e3ded5;--bg:#f7f4ee;--card:#fff;--brand:#1f1b16;--ok:#2f6b3f;--bad:#b23a2e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+  header{background:var(--brand);color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+  header b{font-size:16px}
+  header .sub{opacity:.65;font-size:12px}
+  .wrap{max-width:1000px;margin:0 auto;padding:16px}
+  .btn{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:700 14px system-ui;cursor:pointer}
+  .btn[disabled]{opacity:.5;cursor:default}
+  .btn--ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn--sm{padding:6px 10px;font-size:13px;border-radius:8px}
+  .btn--danger{background:#fff;color:var(--bad);border:1px solid #e7c4bf}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 16px}
+  h2{font-size:17px;margin:0 0 4px}
+  h3{font-size:14px;margin:18px 0 8px;color:var(--muted)}
+  .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+  label{display:block;font-size:13px;color:var(--muted);margin:0 0 4px}
+  input[type=text],input[type=password],input[type=number],textarea,select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font:14px system-ui;background:#fff;color:var(--ink)}
+  textarea{min-height:64px;resize:vertical}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+  nav.tabs button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font:600 13px system-ui;cursor:pointer}
+  nav.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+  th{color:var(--muted);font-size:12px;font-weight:600}
+  .toast{position:fixed;bottom:16px;left:16px;z-index:99;background:var(--ok);color:#fff;padding:10px 16px;border-radius:999px;font:700 13px system-ui;display:none;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+  .toast.bad{background:var(--bad)}
+  .login{max-width:380px;margin:8vh auto}
+  .pill{font-size:12px;padding:3px 9px;border-radius:999px;background:#efe9df;color:var(--muted)}
+  .small{font-size:12px;color:var(--muted)}
+  .txtrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .txtrow .orig{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+  @media(max-width:640px){.txtrow{grid-template-columns:1fr}}
+  img.thumb{width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#f2efe8}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <b>لوحة الإدارة — عصارة</b>
+    <div class="sub">التعديلات بتتحفظ على السحابة وتظهر لكل زوار الموقع</div>
+  </div>
+  <div class="row">
+    <a class="btn btn--ghost btn--sm" href="index.html" target="_blank" rel="noopener">عرض الموقع</a>
+    <button class="btn btn--sm" id="saveBtn" disabled>حفظ ونشر</button>
+    <button class="btn btn--ghost btn--sm" id="logoutBtn" hidden>خروج</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="card login" id="loginView">
+    <h2>ادخل بكلمة السر</h2>
+    <p class="hint">الصفحة دي لصاحب المحل بس.</p>
+    <form id="loginForm">
+      <label for="pw">كلمة السر</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <p class="small" id="loginErr" style="color:var(--bad);min-height:1.4em"></p>
+      <button class="btn" type="submit" style="width:100%">دخول</button>
+    </form>
+  </div>
+
+  <div id="appView" hidden>
+    <nav class="tabs" role="tablist">
+      <button type="button" data-panel="p-store" aria-selected="true">بيانات المحل</button>
+      <button type="button" data-panel="p-products" aria-selected="false">المنتجات والأسعار</button>
+      <button type="button" data-panel="p-cats" aria-selected="false">الأقسام</button>
+      <button type="button" data-panel="p-offers" aria-selected="false">العروض</button>
+      <button type="button" data-panel="p-ship" aria-selected="false">الشحن والتوصيل</button>
+      <button type="button" data-panel="p-texts" aria-selected="false">نصوص الصفحات</button>
+      <button type="button" data-panel="p-images" aria-selected="false">الصور</button>
+      <button type="button" data-panel="p-backup" aria-selected="false">نسخة احتياطية</button>
+    </nav>
+
+    <section class="card" id="p-store">
+      <h2>بيانات المحل</h2>
+      <p class="hint">الأرقام هنا بتتغير في الفوتر وصفحات التواصل وروابط الواتساب على طول.</p>
+      <div class="grid">
+        <div><label>اسم المحل</label><input type="text" data-s="name"></div>
+        <div><label>السطر تحت الاسم</label><input type="text" data-s="tagline"></div>
+        <div><label>رقم الموبايل (زي ما يظهر)</label><input type="text" dir="ltr" data-s="phone"></div>
+        <div><label>رقم الواتساب (بكود الدولة، أرقام بس)</label><input type="text" dir="ltr" inputmode="numeric" data-s="whatsapp"></div>
+        <div><label>العنوان</label><input type="text" data-s="address"></div>
+        <div><label>المدينة</label><input type="text" data-s="city"></div>
+        <div><label>المواعيد</label><input type="text" data-s="hours"></div>
+        <div><label>العملة</label><input type="text" data-s="currency"></div>
+        <div style="grid-column:1/-1"><label>سطر التوصيل</label><textarea data-s="delivery"></textarea></div>
+      </div>
+    </section>
+
+    <section class="card" id="p-products" hidden>
+      <h2>المنتجات والأسعار</h2>
+      <p class="hint">غيّر السعر أو الاسم واضغط حفظ — التغيير بيظهر على الموقع على طول.</p>
+      <table><thead><tr><th>الاسم</th><th>القسم</th><th>السعر</th><th>مخفي</th><th></th></tr></thead><tbody id="prodRows"></tbody></table>
+      <div class="row" style="margin-top:12px">
+        <input type="text" id="npName" placeholder="اسم منتج جديد" style="flex:1 1 160px">
+        <input type="number" id="npPrice" placeholder="السعر" style="flex:0 0 110px">
+        <button class="btn btn--ghost btn--sm" id="addProd" type="button">ضيف منتج</button>
+      </div>
+      <p class="small" id="prodNote"></p>
+    </section>
+
+    <section class="card" id="p-cats" hidden>
+      <h2>الأقسام</h2>
+      <div id="catRows"></div>
+      <div class="row" style="margin-top:12px">
+        <input type="text" id="ncName" placeholder="قسم جديد" style="flex:1 1 160px">
+        <button class="btn btn--ghost btn--sm" id="addCat" type="button">ضيف قسم</button>
+      </div>
+    </section>
+
+    <section class="card" id="p-offers" hidden>
+      <h2>العروض</h2>
+      <p class="hint">العروض بتظهر في قسم العروض لو الموقع فيه قسم للعروض.</p>
+      <div id="offerRows"></div>
+      <div class="row" style="margin-top:12px">
+        <input type="text" id="noTitle" placeholder="عنوان العرض" style="flex:1 1 160px">
+        <input type="number" id="noPct" placeholder="٪" style="flex:0 0 90px">
+        <button class="btn btn--ghost btn--sm" id="addOffer" type="button">ضيف عرض</button>
+      </div>
+    </section>
+
+    <section class="card" id="p-ship" hidden>
+      <h2>الشحن والتوصيل</h2>
+      <div class="grid">
+        <div><label>سعر التوصيل (ج.م)</label><input type="number" data-sh="cost"></div>
+        <div><label>توصيل مجاني فوق (ج.م)</label><input type="number" data-sh="freeOver"></div>
+        <div style="grid-column:1/-1"><label>ملاحظة التوصيل</label><textarea data-sh="note"></textarea></div>
+      </div>
+    </section>
+
+    <section class="card" id="p-texts" hidden>
+      <h2>نصوص الصفحات</h2>
+      <p class="hint">كل نص ظاهر في الصفحة، عدّله من هنا واضغط حفظ. الأرقام اللي بتتحرك لوحدها مستثناة.</p>
+      <input type="text" id="txtSearch" placeholder="دور على نص…" style="margin-bottom:10px">
+      <div id="textRows"></div>
+    </section>
+
+    <section class="card" id="p-images" hidden>
+      <h2>الصور</h2>
+      <p class="hint">حط لينك الصورة الجديدة (URL). لو سبتها فاضية الصورة الأصلية بتفضل زي ما هي.</p>
+      <div id="imgRows"></div>
+    </section>
+
+    <section class="card" id="p-backup" hidden>
+      <h2>نسخة احتياطية</h2>
+      <p class="hint">نزّل نسخة من بيانات الموقع، أو ارجّع نسخة قديمة.</p>
+      <div class="row">
+        <button class="btn btn--ghost btn--sm" id="exportBtn" type="button">نزّل نسخة JSON</button>
+        <label class="btn btn--ghost btn--sm" style="cursor:pointer;margin:0">استورد نسخة
+          <input id="importFile" type="file" accept="application/json,.json" style="display:none">
+        </label>
+        <button class="btn btn--ghost btn--sm" id="reloadBtn" type="button">ارجع لبيانات السحابة</button>
+      </div>
+      <p class="small" id="metaLine" style="margin-top:12px"></p>
+    </section>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+  var SITE = 'asarah';
+  var KEY = 'asarah.data.v1';
+  var SUPA = 'https://synmqwwtpxarffkrhpkz.supabase.co';
+  var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN5bm1xd3d0cHhhcmZma3JocGt6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1OTgzNzgsImV4cCI6MjExMzE3NDM3OH0.g0cvCsb8FfA7zJPsgdCg65FKiLKEyB9eb1SM6FUKVHQ';
+  var OWNER_EMAIL = 'owner@rimzo.shop';
+  var SESS = 'cloud_sess_v1';
+  var model = null, dirty = false;
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  var toastEl = $('#toast'), toastT = null;
+  function toast(msg, ok) {
+    toastEl.textContent = msg;
+    toastEl.className = 'toast' + (ok ? '' : ' bad');
+    toastEl.style.display = 'block';
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { toastEl.style.display = 'none'; }, 3000);
+  }
+  function markDirty() { dirty = true; $('#saveBtn').disabled = false; }
+
+  /* ---------- جلسة Supabase ---------- */
+  function sess() { try { return JSON.parse(localStorage.getItem(SESS) || 'null'); } catch (e) { return null; } }
+  function setSess(j) {
+    localStorage.setItem(SESS, JSON.stringify({
+      access_token: j.access_token, refresh_token: j.refresh_token,
+      expires_at: Date.now() + (j.expires_in || 3600) * 1000, email: (j.user && j.user.email) || ''
+    }));
+  }
+  function token() {
+    var s = sess();
+    if (!s || !s.access_token) return null;
+    if (s.expires_at && Date.now() > s.expires_at - 60000) return null;
+    return s.access_token;
+  }
+  function refresh() {
+    var s = sess();
+    if (!s || !s.refresh_token) return Promise.reject(new Error('لازم تدخل تاني'));
+    return fetch(SUPA + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST', headers: { apikey: ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: s.refresh_token })
+    }).then(function (r) {
+      return r.json().then(function (j) {
+        if (!r.ok) { localStorage.removeItem(SESS); throw new Error('لازم تدخل تاني'); }
+        setSess(j);
+      });
+    });
+  }
+  function login(pw) {
+    return fetch(SUPA + '/auth/v1/token?grant_type=password', {
+      method: 'POST', headers: { apikey: ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: OWNER_EMAIL, password: pw })
+    }).then(function (r) {
+      return r.json().then(function (j) {
+        if (!r.ok) throw new Error('كلمة السر غلط');
+        setSess(j);
+      });
+    });
+  }
+  function withToken(fn) {
+    var t = token();
+    if (t) return fn(t);
+    return refresh().then(function () { return fn(token()); });
+  }
+
+  /* ---------- تحميل وحفظ ---------- */
+  function load() {
+    var url = SUPA + '/rest/v1/site_data?site_id=eq.' + encodeURIComponent(SITE) + '&key=eq.' + encodeURIComponent(KEY) + '&select=value,updated_at';
+    return fetch(url, { headers: { apikey: ANON, Authorization: 'Bearer ' + ANON } })
+      .then(function (r) { return r.json(); })
+      .then(function (rows) {
+        model = (rows && rows[0] && rows[0].value) || emptyModel();
+        normalize();
+        $('#metaLine').textContent = rows && rows[0] && rows[0].updated_at ? ('آخر حفظ على السحابة: ' + new Date(rows[0].updated_at).toLocaleString('ar-EG')) : 'مفيش نسخة على السحابة لسه.';
+        renderAll();
+      });
+  }
+  function emptyModel() {
+    return { v: 1, settings: {}, categories: [], products: [], offers: [], shipping: {}, texts: [], images: [] };
+  }
+  function normalize() {
+    model.settings = model.settings || {};
+    model.categories = model.categories || [];
+    model.products = model.products || [];
+    model.offers = model.offers || [];
+    model.shipping = model.shipping || {};
+    model.texts = model.texts || [];
+    model.images = model.images || [];
+  }
+  function save() {
+    $('#saveBtn').disabled = true;
+    var body = [{ site_id: SITE, key: KEY, value: model, updated_at: new Date().toISOString() }];
+    return withToken(function (t) {
+      return fetch(SUPA + '/rest/v1/site_data?on_conflict=site_id,key', {
+        method: 'POST',
+        headers: {
+          apikey: ANON, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json',
+          Prefer: 'resolution=merge-duplicates,return=minimal'
+        },
+        body: JSON.stringify(body)
+      }).then(function (r) {
+        if (r.status === 401) return refresh().then(function () { return save(); });
+        if (!r.ok) return r.text().then(function (tx) { throw new Error('مش قادر ينشر: ' + tx.slice(0, 120)); });
+        dirty = false;
+        $('#metaLine').textContent = 'آخر حفظ على السحابة: ' + new Date().toLocaleString('ar-EG');
+        toast('اتحفظ واتنشر على الموقع ✓', true);
+      });
+    }).catch(function (e) { toast(e.message, false); $('#saveBtn').disabled = false; });
+  }
+
+  /* ---------- رسم التابات ---------- */
+  function renderStore() {
+    $$('[data-s]').forEach(function (inp) { inp.value = model.settings[inp.getAttribute('data-s')] || ''; });
+  }
+  function renderShip() {
+    $$('[data-sh]').forEach(function (inp) {
+      var v = model.shipping[inp.getAttribute('data-sh')];
+      inp.value = (v === 0 || v) ? v : '';
+    });
+  }
+  function renderProducts() {
+    var tb = $('#prodRows'); tb.innerHTML = '';
+    model.products.forEach(function (p, i) {
+      var tr = el('tr');
+      var td1 = el('td'); var n = el('input'); n.type = 'text'; n.value = p.name || '';
+      n.oninput = function () { p.name = n.value; markDirty(); };
+      td1.appendChild(n);
+      var td2 = el('td'); var c = el('select');
+      var opt = el('option', null, '—'); opt.value = ''; c.appendChild(opt);
+      model.categories.forEach(function (cat) {
+        var o = el('option', null, cat.name); o.value = cat.name;
+        if (cat.name === p.category) o.selected = true;
+        c.appendChild(o);
+      });
+      c.onchange = function () { p.category = c.value; markDirty(); };
+      td2.appendChild(c);
+      var td3 = el('td'); var pr = el('input'); pr.type = 'number'; pr.value = (p.price === '' || p.price == null) ? '' : p.price;
+      pr.style.width = '100px';
+      pr.oninput = function () { p.price = pr.value === '' ? '' : +pr.value; markDirty(); };
+      td3.appendChild(pr);
+      var td4 = el('td'); var hid = el('input'); hid.type = 'checkbox'; hid.checked = !!p.hidden;
+      hid.onchange = function () { p.hidden = hid.checked; markDirty(); };
+      td4.appendChild(hid);
+      var td5 = el('td'); var del = el('button', 'btn btn--danger btn--sm', 'مسح');
+      del.type = 'button';
+      del.onclick = function () { model.products.splice(i, 1); renderProducts(); markDirty(); };
+      td5.appendChild(del);
+      [td1, td2, td3, td4, td5].forEach(function (x) { tr.appendChild(x); });
+      tb.appendChild(tr);
+    });
+    $('#prodNote').textContent = model.products.length ? '' : 'مفيش منتجات مسجلة على السحابة لسه.';
+  }
+  function renderCats() {
+    var box = $('#catRows'); box.innerHTML = '';
+    model.categories.forEach(function (c, i) {
+      var row = el('div', 'row');
+      row.style.marginBottom = '8px';
+      var inp = el('input'); inp.type = 'text'; inp.value = c.name || ''; inp.style.flex = '1 1 200px';
+      inp.oninput = function () { c.name = inp.value; markDirty(); };
+      var del = el('button', 'btn btn--danger btn--sm', 'مسح'); del.type = 'button';
+      del.onclick = function () { model.categories.splice(i, 1); renderCats(); renderProducts(); markDirty(); };
+      row.appendChild(inp); row.appendChild(del); box.appendChild(row);
+    });
+  }
+  function renderOffers() {
+    var box = $('#offerRows'); box.innerHTML = '';
+    model.offers.forEach(function (o, i) {
+      var row = el('div', 'row'); row.style.marginBottom = '8px';
+      var t = el('input'); t.type = 'text'; t.value = o.title || ''; t.placeholder = 'عنوان العرض'; t.style.flex = '1 1 180px';
+      t.oninput = function () { o.title = t.value; markDirty(); };
+      var d = el('input'); d.type = 'text'; d.value = o.desc || ''; d.placeholder = 'تفاصيل'; d.style.flex = '1 1 180px';
+      d.oninput = function () { o.desc = d.value; markDirty(); };
+      var pc = el('input'); pc.type = 'number'; pc.value = o.percent || ''; pc.placeholder = '٪'; pc.style.flex = '0 0 80px';
+      pc.oninput = function () { o.percent = pc.value === '' ? '' : +pc.value; markDirty(); };
+      var del = el('button', 'btn btn--danger btn--sm', 'مسح'); del.type = 'button';
+      del.onclick = function () { model.offers.splice(i, 1); renderOffers(); markDirty(); };
+      [t, d, pc, del].forEach(function (x) { row.appendChild(x); });
+      box.appendChild(row);
+    });
+  }
+  function renderTexts() {
+    var box = $('#textRows'); box.innerHTML = '';
+    var q = ($('#txtSearch').value || '').trim();
+    var groups = {}, order = [];
+    model.texts.forEach(function (t, i) {
+      if (q && (t.text || '').indexOf(q) === -1 && (t.grp || '').indexOf(q) === -1) return;
+      var g = t.grp || 'عام';
+      if (!groups[g]) { groups[g] = []; order.push(g); }
+      groups[g].push({ t: t, i: i });
+    });
+    order.forEach(function (g) {
+      box.appendChild(el('h3', null, g));
+      groups[g].forEach(function (item) {
+        var row = el('div', 'txtrow');
+        var left = el('div');
+        var ta = el('textarea'); ta.value = item.t.text || '';
+        ta.oninput = function () { item.t.text = ta.value; markDirty(); };
+        left.appendChild(ta);
+        var right = el('div');
+        var orig = el('div', 'orig', item.t.text || '');
+        var meta = el('div', 'small', item.t.sel);
+        right.appendChild(orig); right.appendChild(meta);
+        row.appendChild(left); row.appendChild(right);
+        box.appendChild(row);
+      });
+    });
+    if (!order.length) box.appendChild(el('p', 'hint', 'مفيش نصوص مطابقة.'));
+  }
+  function renderImages() {
+    var box = $('#imgRows'); box.innerHTML = '';
+    model.images.forEach(function (im) {
+      var row = el('div', 'row'); row.style.marginBottom = '10px';
+      var img = el('img', 'thumb'); img.src = im.src || ''; img.alt = '';
+      var inp = el('input'); inp.type = 'text'; inp.dir = 'ltr'; inp.value = im.src || ''; inp.style.flex = '1 1 260px';
+      inp.oninput = function () { im.src = inp.value; img.src = inp.value; markDirty(); };
+      var meta = el('div', 'small', im.sel || '');
+      meta.style.flex = '1 1 100%';
+      row.appendChild(img); row.appendChild(inp); row.appendChild(meta);
+      box.appendChild(row);
+    });
+    if (!model.images.length) box.appendChild(el('p', 'hint', 'مفيش صور مسجلة.'));
+  }
+  function renderAll() { renderStore(); renderShip(); renderProducts(); renderCats(); renderOffers(); renderTexts(); renderImages(); }
+
+  /* ---------- ربط الحقول ---------- */
+  $$('[data-s]').forEach(function (inp) {
+    inp.addEventListener('input', function () { model.settings[inp.getAttribute('data-s')] = inp.value; markDirty(); });
+  });
+  $$('[data-sh]').forEach(function (inp) {
+    inp.addEventListener('input', function () {
+      var v = inp.value;
+      model.shipping[inp.getAttribute('data-sh')] = v === '' ? '' : +v;
+      markDirty();
+    });
+  });
+  $('#addProd').onclick = function () {
+    var name = $('#npName').value.trim(); if (!name) return;
+    var price = $('#npPrice').value;
+    model.products.push({ id: 'p' + Date.now().toString(36), name: name, category: model.categories[0] ? model.categories[0].name : '', price: price === '' ? '' : +price, desc: '', hidden: false });
+    $('#npName').value = ''; $('#npPrice').value = '';
+    renderProducts(); markDirty();
+  };
+  $('#addCat').onclick = function () {
+    var name = $('#ncName').value.trim(); if (!name) return;
+    model.categories.push({ id: 'c' + Date.now().toString(36), name: name });
+    $('#ncName').value = ''; renderCats(); renderProducts(); markDirty();
+  };
+  $('#addOffer').onclick = function () {
+    var t = $('#noTitle').value.trim(); if (!t) return;
+    model.offers.push({ id: 'o' + Date.now().toString(36), title: t, desc: '', percent: $('#noPct').value ? +$('#noPct').value : '' });
+    $('#noTitle').value = ''; $('#noPct').value = '';
+    renderOffers(); markDirty();
+  };
+  $('#txtSearch').addEventListener('input', renderTexts);
+  $('#saveBtn').onclick = save;
+  $('#exportBtn').onclick = function () {
+    var blob = new Blob([JSON.stringify(model, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = SITE + '-backup.json';
+    a.click();
+  };
+  $('#importFile').onchange = function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      try { model = JSON.parse(fr.result); normalize(); renderAll(); markDirty(); toast('اتقرأ الملف — اضغط حفظ ونشر', true); }
+      catch (err) { toast('الملف مش سليم', false); }
+    };
+    fr.readAsText(f);
+  };
+  $('#reloadBtn').onclick = function () { load().then(function () { toast('رجعت لبيانات السحابة', true); }); };
+
+  $$('nav.tabs button').forEach(function (b) {
+    b.onclick = function () {
+      $$('nav.tabs button').forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      $$('section.card[id^=p-]').forEach(function (s) { s.hidden = s.id !== b.getAttribute('data-panel'); });
+    };
+  });
+
+  /* ---------- الدخول ---------- */
+  $('#loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('#loginErr').textContent = '';
+    login($('#pw').value).then(function () {
+      $('#loginView').hidden = true;
+      $('#appView').hidden = false;
+      $('#logoutBtn').hidden = false;
+      $('#saveBtn').disabled = false;
+      load().catch(function (err) { toast(err.message, false); });
+    }).catch(function (err) { $('#loginErr').textContent = err.message; });
+  });
+  $('#logoutBtn').onclick = function () { localStorage.removeItem(SESS); location.reload(); };
+
+  if (token()) {
+    $('#loginView').hidden = true;
+    $('#appView').hidden = false;
+    $('#logoutBtn').hidden = false;
+    load().catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
