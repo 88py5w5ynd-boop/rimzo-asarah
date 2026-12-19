@@ -294,6 +294,7 @@
   function renderProducts() {
     var tb = $('#prodRows'); tb.innerHTML = '';
     model.products.forEach(function (p, i) {
+      if (p.deleted) return;
       var tr = el('tr');
       var td1 = el('td'); var n = el('input'); n.type = 'text'; n.value = p.name || '';
       n.oninput = function () { p.name = n.value; markDirty(); };
@@ -316,12 +317,13 @@
       td4.appendChild(hid);
       var td5 = el('td'); var del = el('button', 'btn btn--danger btn--sm', 'مسح');
       del.type = 'button';
-      del.onclick = function () { model.products.splice(i, 1); renderProducts(); markDirty(); };
+      del.onclick = function () { p.deleted = true; renderProducts(); markDirty(); };
       td5.appendChild(del);
       [td1, td2, td3, td4, td5].forEach(function (x) { tr.appendChild(x); });
       tb.appendChild(tr);
     });
-    $('#prodNote').textContent = model.products.length ? '' : 'مفيش منتجات مسجلة على السحابة لسه.';
+    var live = model.products.filter(function (p) { return !p.deleted; });
+    $('#prodNote').textContent = live.length ? '' : 'مفيش منتجات مسجلة على السحابة لسه.';
   }
   function renderCats() {
     var box = $('#catRows'); box.innerHTML = '';
@@ -409,7 +411,7 @@
   $('#addProd').onclick = function () {
     var name = $('#npName').value.trim(); if (!name) return;
     var price = $('#npPrice').value;
-    model.products.push({ id: 'p' + Date.now().toString(36), name: name, category: model.categories[0] ? model.categories[0].name : '', price: price === '' ? '' : +price, desc: '', hidden: false });
+    model.products.push({ id: 'p' + Date.now().toString(36), name: name, category: model.categories[0] ? model.categories[0].name : '', price: price === '' ? '' : +price, desc: '', hidden: false, added: true });
     $('#npName').value = ''; $('#npPrice').value = '';
     renderProducts(); markDirty();
   };

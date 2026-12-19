@@ -184,6 +184,88 @@
     });
   }
 
+
+  /* قائمة المنتجات بتترسم من البيانات — إضافة أو مسح منتج من اللوحة بيظهر هنا */
+  var LIST = {"container": "#cards", "item": "li.card", "name": "h3", "price": "b[data-price]", "priceFmt": "ar-unit", "img": "img", "attrs": [{"sel": "b[data-price]", "attr": "data-price", "from": "id"}, {"sel": "button.add", "attr": "data-name", "from": "name"}]};
+  function matchItem(node, name) {
+    var nm = node.querySelector(LIST.name);
+    if (!nm) return false;
+    var t = nm.textContent.trim();
+    return t === name || t.indexOf(name + ' ') === 0 || t.indexOf(name + ' ·') === 0;
+  }
+  function groupFor(box, cat) {
+    if (!LIST.group || !cat) return box;
+    var gs = box.querySelectorAll(LIST.group.sel);
+    for (var i = 0; i < gs.length; i++) {
+      var h = gs[i].querySelector(LIST.group.head);
+      if (h && h.textContent.trim().indexOf(cat) === 0) return gs[i];
+    }
+    return gs.length ? gs[gs.length - 1] : box;
+  }
+  function fillItem(node, p) {
+    var nm = node.querySelector(LIST.name);
+    if (nm) setText(nm, p.name);
+    var pr = node.querySelector(LIST.price);
+    if (pr) {
+      var val = money(p.price, LIST.priceFmt || 'firstNode');
+      if (val !== null) {
+        if ((LIST.priceFmt || 'firstNode') === 'firstNode') {
+          var tn = firstTextNode(pr);
+          if (tn) { if (tn.nodeValue.trim() !== val) tn.nodeValue = val; } else setText(pr, val);
+        } else setText(pr, val);
+      }
+    }
+    if (LIST.desc && p.desc) { var d = node.querySelector(LIST.desc); if (d) setText(d, p.desc); }
+    if (LIST.img && p.img) { var im = node.querySelector(LIST.img); if (im) { im.setAttribute('src', p.img); im.removeAttribute('srcset'); } }
+    (LIST.attrs || []).forEach(function (a) {
+      var el = node.querySelector(a.sel);
+      if (!el) return;
+      var v = a.from === 'id' ? p.id : a.from === 'price' ? p.price : a.from === 'name' ? p.name : '';
+      if (v !== '' && v != null) el.setAttribute(a.attr, v);
+    });
+    if (LIST.linkSel) {
+      var a = node.querySelector(LIST.linkSel);
+      if (a && !/^https?:/.test(a.getAttribute('href') || '') || (a && /wa\.me/.test(a.getAttribute('href') || ''))) {
+        var wa = String((model.settings && model.settings.whatsapp) || '').replace(/\D/g, '');
+        if (wa) a.setAttribute('href', 'https://wa.me/' + wa + '?text=' + encodeURIComponent('سلام، عايز أطلب ' + p.name + ' من ' + ((model.settings && model.settings.name) || '') + '.'));
+      }
+    }
+  }
+  function renderList() {
+    if (!LIST) return;
+    var box = document.querySelector(LIST.container);
+    if (!box) return;
+    var items = Array.prototype.slice.call(box.querySelectorAll(LIST.item));
+    if (!items.length) return;
+    var tmpl = items[0].cloneNode(true);
+    var prods = (model.products || []).filter(function (p) { return !p.hidden; });
+    var used = [];
+    prods.forEach(function (p) {
+      if (p.deleted) return;
+      var node = null;
+      for (var i = 0; i < items.length; i++) {
+        if (used[i]) continue;
+        if (matchItem(items[i], p.name)) { node = items[i]; used[i] = 1; break; }
+      }
+      var isNew = false;
+      if (!node) {
+        if (!p.added) return;
+        node = tmpl.cloneNode(true);
+        isNew = true;
+      }
+      fillItem(node, p);
+      if (isNew) groupFor(box, p.category).appendChild(node);
+    });
+    prods.forEach(function (p) {
+      if (!p.deleted) return;
+      for (var i = 0; i < items.length; i++) {
+        if (used[i]) continue;
+        if (matchItem(items[i], p.name)) { used[i] = 1; if (items[i].parentNode) items[i].parentNode.removeChild(items[i]); }
+      }
+    });
+  }
+  window.__RimzoList = renderList;
+
   function applyAll() {
     try { applyTexts(); applyContact(); applyImages(); applyProducts(); cardPricePatch(); } catch (e) {}
   }
