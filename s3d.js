@@ -328,6 +328,8 @@ function boot() {
       if (handled.has(sec) || sec.closest('.s3d-host')) return false;
       if (sec.querySelector('canvas')) return false;
       if (/hero/i.test(sec.className || '') || /hero/i.test(sec.id || '')) return false;
+      if (String(sec.className || '').indexOf('stage') >= 0) return false;
+      if (/stage/.test(sec.className || '')) return false;
       if (sec === document.querySelector('section') && sec.querySelector('h1')) return false;
       const r = sec.getBoundingClientRect();
       for (const el of sec.children) {
