@@ -69,6 +69,12 @@
   function setText(el, val) {
     if (el && el.textContent.trim() !== String(val)) el.textContent = val;
   }
+  function setFirstNumber(el, v) {
+    var tn = firstTextNode(el);
+    if (!tn) { setText(el, String(v)); return; }
+    var nv = tn.nodeValue.replace(/^[\s]*[\d\u0660-\u0669]+/, ar(v));
+    if (nv !== tn.nodeValue) tn.nodeValue = nv;
+  }
   function firstTextNode(el) {
     for (var i = 0; i < el.childNodes.length; i++) {
       var n = el.childNodes[i];
@@ -113,11 +119,8 @@
         if (p.priceSel && val !== null) {
           var el = document.querySelector(p.priceSel);
           if (el) {
-            if (p.priceFmt === 'firstNode') {
-              var tn = firstTextNode(el);
-              if (tn) { if (tn.nodeValue.trim() !== val) tn.nodeValue = val; }
-              else setText(el, val);
-            } else setText(el, val);
+            if (p.priceFmt === 'firstNode') setFirstNumber(el, p.price);
+            else setText(el, val);
           }
         }
       } catch (e) {}
@@ -209,10 +212,8 @@
     if (pr) {
       var val = money(p.price, LIST.priceFmt || 'firstNode');
       if (val !== null) {
-        if ((LIST.priceFmt || 'firstNode') === 'firstNode') {
-          var tn = firstTextNode(pr);
-          if (tn) { if (tn.nodeValue.trim() !== val) tn.nodeValue = val; } else setText(pr, val);
-        } else setText(pr, val);
+        if ((LIST.priceFmt || 'firstNode') === 'firstNode') setFirstNumber(pr, p.price);
+        else setText(pr, val);
       }
     }
     if (LIST.desc && p.desc) { var d = node.querySelector(LIST.desc); if (d) setText(d, p.desc); }
