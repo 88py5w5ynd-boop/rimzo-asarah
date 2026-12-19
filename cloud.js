@@ -153,8 +153,39 @@
     }
   }
 
+
+  /* أسعار بطاقات بترسم بالجافاسكريبت: بنلاقي الكارت بالاسم ونغيّر أول رقم في السعر */
+  function cardPricePatch() {
+    (model.products || []).forEach(function (p) {
+      if (p.priceSel || !p.name || p.price === '' || p.price == null) return;
+      try {
+        var cands = document.querySelectorAll('article,li,div,section');
+        var card = null;
+        for (var i = 0; i < cands.length; i++) {
+          var el = cands[i];
+          if (el.children.length > 6) continue;
+          var hit = null;
+          for (var j = 0; j < el.children.length; j++) {
+            var c = el.children[j];
+            if (c.children.length === 0 && c.textContent.trim() === p.name) { hit = c; break; }
+          }
+          if (hit) { card = el; break; }
+        }
+        if (!card) return;
+        var pr = card.querySelector('[class*="price"], [data-price]');
+        if (!pr) return;
+        var tn = firstTextNode(pr);
+        if (!tn) return;
+        var v = tn.nodeValue;
+        if (!/^[\s]*[\d\u0660-\u0669]/.test(v)) return;
+        var nv = v.replace(/^[\s]*[\d\u0660-\u0669]+/, ar(p.price));
+        if (nv !== v) tn.nodeValue = nv;
+      } catch (e) {}
+    });
+  }
+
   function applyAll() {
-    try { applyTexts(); applyContact(); applyImages(); applyProducts(); } catch (e) {}
+    try { applyTexts(); applyContact(); applyImages(); applyProducts(); cardPricePatch(); } catch (e) {}
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyAll);
