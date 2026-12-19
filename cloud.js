@@ -29,6 +29,7 @@
   function ar(s) { return String(s).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
   function money(v, fmt) {
     if (v === '' || v === null || v === undefined) return null;
+    if (fmt === 'firstNode') return ar(v);
     if (fmt === 'ar-unit') return ar(v) + ' ج.م';
     if (fmt === 'unit') return v + ' ج.م';
     if (fmt === 'ar') return ar(v);
