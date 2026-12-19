@@ -189,7 +189,7 @@
   var orderNote = document.getElementById('orderNote');
   var basket = document.getElementById('basket');
   var badge = document.getElementById('basketCount');
-  var WA_NUMBER = '201000000000';
+  var WA_NUMBER = '';
   var cart = [];
 
   function priceOf(name) {
